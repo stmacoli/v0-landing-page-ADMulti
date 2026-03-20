@@ -14,14 +14,14 @@ const contactInfo = [
   {
     icon: Mail,
     label: "E-mail",
-    value: "contato@techadmin.com.br",
-    href: "mailto:contato@techadmin.com.br"
+    value: "contato@admulti.com.br",
+    href: "mailto:contato@admulti.com.br"
   },
   {
     icon: Phone,
     label: "Telefone",
-    value: "(11) 99999-9999",
-    href: "tel:+5511999999999"
+    value: "(11) 9 9447-4997",
+    href: "tel:+5511994474997"
   },
   {
     icon: MapPin,

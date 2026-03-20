@@ -52,9 +52,7 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" className="text-muted-foreground hover:text-primary">
-              Entrar
-            </Button>
+
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
               Fale Conosco
             </Button>

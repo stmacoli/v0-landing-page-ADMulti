@@ -30,7 +30,7 @@ export function Hero() {
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
               Somos especialistas em administração e T.I., oferecendo soluções 
-              completas para otimizar processos e impulsionar o crescimento 
+              completas para otimizar processos e dar base ao crescimento 
               da sua empresa.
             </p>
 
