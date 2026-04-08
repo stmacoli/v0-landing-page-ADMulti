@@ -14,8 +14,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'TechAdmin | Administração & Tecnologia',
-  description: 'Soluções em administração e tecnologia da informação para impulsionar seu negócio.',
+  title: 'ADMulti | Administração & Tecnologia',
+  description: 'Soluções simples e eficientes em administração e tecnologia para organizar e impulsionar seu negócio.',
   generator: 'v0.app',
   icons: {
     icon: [

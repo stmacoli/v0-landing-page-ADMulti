@@ -14,19 +14,19 @@ const contactInfo = [
   {
     icon: Mail,
     label: "E-mail",
-    value: "contato@techadmin.com.br",
-    href: "mailto:contato@techadmin.com.br"
+    value: "contato@admulti.com.br",
+    href: "mailto:contato@admulti.com.br"
   },
   {
     icon: Phone,
-    label: "Telefone",
+    label: "WhatsApp",
     value: "(11) 99999-9999",
-    href: "tel:+5511999999999"
+    href: "https://wa.me/5511999999999"
   },
   {
     icon: MapPin,
-    label: "Endereço",
-    value: "São Paulo, SP - Brasil",
+    label: "Atendimento",
+    value: "Online - Todo Brasil",
     href: "#"
   }
 ]
@@ -43,11 +43,11 @@ export function Contact() {
                 Contato
               </span>
               <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
-                Vamos conversar sobre seu projeto?
+                Vamos organizar seu negócio juntos?
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Entre em contato conosco e descubra como podemos ajudar sua empresa 
-                a alcançar novos patamares de eficiência e inovação.
+                Entre em contato e conte como podemos ajudar. Estamos prontos para 
+                entender suas necessidades e encontrar a melhor solução para você.
               </p>
             </div>
 
@@ -73,21 +73,12 @@ export function Contact() {
               ))}
             </div>
 
-            {/* Social proof */}
+            {/* CTA */}
             <div className="pt-8 border-t border-border">
-              <p className="text-sm text-muted-foreground mb-4">
-                Empresas que confiam em nós:
+              <p className="text-muted-foreground leading-relaxed">
+                Prefere conversar diretamente? Mande uma mensagem no WhatsApp 
+                que respondemos rapidinho!
               </p>
-              <div className="flex flex-wrap gap-6">
-                {["Empresa A", "Empresa B", "Empresa C", "Empresa D"].map((company) => (
-                  <div 
-                    key={company}
-                    className="px-4 py-2 bg-muted rounded-lg text-muted-foreground text-sm font-medium"
-                  >
-                    {company}
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 

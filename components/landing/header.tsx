@@ -15,10 +15,10 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center transition-transform group-hover:scale-105">
-              <span className="text-primary-foreground font-bold text-lg">TA</span>
+              <span className="text-primary-foreground font-bold text-lg">AD</span>
             </div>
             <span className="font-[family-name:var(--font-heading)] font-bold text-xl text-foreground">
-              TechAdmin
+              ADMulti
             </span>
           </Link>
 

@@ -3,12 +3,12 @@
 import { CheckCircle2 } from "lucide-react"
 
 const highlights = [
-  "Equipe certificada e especializada",
-  "Metodologias ágeis de trabalho",
-  "Foco em resultados mensuráveis",
-  "Atendimento personalizado",
-  "Parceiros tecnológicos de confiança",
-  "Compromisso com inovação"
+  "Atendimento próximo e humanizado",
+  "Soluções simples e práticas",
+  "Foco nas suas necessidades",
+  "Ferramentas fáceis de usar",
+  "Compromisso com resultados",
+  "Suporte sempre disponível"
 ]
 
 export function About() {
@@ -25,14 +25,14 @@ export function About() {
                   <div className="text-center p-8">
                     <div className="w-24 h-24 mx-auto bg-primary/20 rounded-full flex items-center justify-center mb-6">
                       <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center">
-                        <span className="text-primary-foreground font-bold text-2xl">TA</span>
+                        <span className="text-primary-foreground font-bold text-2xl">AD</span>
                       </div>
                     </div>
                     <p className="font-[family-name:var(--font-heading)] text-2xl font-bold text-primary">
-                      TechAdmin
+                      ADMulti
                     </p>
                     <p className="text-muted-foreground mt-2">
-                      Excelência em administração e T.I.
+                      Administração e Tecnologia
                     </p>
                   </div>
                 </div>
@@ -45,8 +45,8 @@ export function About() {
                     <CheckCircle2 className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="font-[family-name:var(--font-heading)] text-2xl font-bold text-foreground">+500</p>
-                    <p className="text-sm text-muted-foreground">Projetos Entregues</p>
+                    <p className="font-[family-name:var(--font-heading)] text-2xl font-bold text-foreground">100%</p>
+                    <p className="text-sm text-muted-foreground">Comprometidos</p>
                   </div>
                 </div>
               </div>
@@ -60,21 +60,20 @@ export function About() {
           <div className="space-y-8 animate-in fade-in slide-in-from-right-8 duration-700 delay-200">
             <div>
               <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                Sobre Nós
+                Sobre a ADMulti
               </span>
               <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
-                Mais de uma década transformando negócios
+                Uma nova forma de organizar seu negócio
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Desde 2014, a TechAdmin tem sido referência em soluções de administração 
-                e tecnologia da informação. Nossa missão é simplificar a complexidade 
-                tecnológica para que você possa focar no que realmente importa: 
-                crescer seu negócio.
+                A ADMulti nasceu com um propósito simples: ajudar empresas a se organizarem 
+                melhor usando tecnologia de forma descomplicada. Sabemos que nem todo mundo 
+                é expert em tecnologia, e é por isso que estamos aqui.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Combinamos expertise técnica com visão estratégica para entregar 
-                resultados que fazem diferença. Cada projeto é uma oportunidade 
-                de superar expectativas e construir parcerias duradouras.
+                Usamos ferramentas que você já conhece, como Google, WhatsApp e outras, 
+                para criar soluções sob medida que realmente funcionam no seu dia a dia. 
+                Sem termos complicados, sem dor de cabeça.
               </p>
             </div>
 

@@ -2,44 +2,44 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { 
-  Monitor, 
-  Shield, 
+  FileText, 
+  Calendar, 
   Cloud, 
   Settings, 
-  BarChart3, 
+  Layout, 
   Headphones 
 } from "lucide-react"
 
 const services = [
   {
-    icon: Monitor,
-    title: "Gestão de T.I.",
-    description: "Gerenciamento completo de infraestrutura tecnológica, incluindo servidores, redes e estações de trabalho."
+    icon: FileText,
+    title: "Automação de Contratos",
+    description: "Criamos sistemas simples para gerar, organizar e gerenciar seus contratos automaticamente, sem complicação."
   },
   {
-    icon: Shield,
-    title: "Segurança Digital",
-    description: "Proteção avançada contra ameaças cibernéticas com firewalls, antivírus e políticas de segurança."
+    icon: Calendar,
+    title: "Agenda Digital",
+    description: "Organize seus compromissos e da sua equipe em um só lugar. Lembretes, agendamentos e gestão de tempo fácil."
   },
   {
     icon: Cloud,
     title: "Soluções em Nuvem",
-    description: "Migração e gestão de ambientes cloud, backup automático e recuperação de desastres."
+    description: "Seus arquivos seguros e acessíveis de qualquer lugar. Organização e backup sem preocupação."
   },
   {
     icon: Settings,
     title: "Automação de Processos",
-    description: "Implementação de sistemas automatizados para otimizar fluxos de trabalho e aumentar produtividade."
+    description: "Automatizamos tarefas repetitivas para você ganhar tempo e focar no que realmente importa."
   },
   {
-    icon: BarChart3,
-    title: "Consultoria Administrativa",
-    description: "Análise e reestruturação de processos administrativos para máxima eficiência operacional."
+    icon: Layout,
+    title: "Landing Page",
+    description: "Criamos páginas modernas e profissionais para apresentar seu negócio e atrair mais clientes."
   },
   {
     icon: Headphones,
-    title: "Suporte 24/7",
-    description: "Equipe técnica disponível 24 horas para resolver problemas e manter sua operação funcionando."
+    title: "Suporte Dedicado",
+    description: "Estamos sempre disponíveis para ajudar. Atendimento humanizado e solução rápida para suas dúvidas."
   }
 ]
 
@@ -53,11 +53,11 @@ export function Services() {
             Nossos Serviços
           </span>
           <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
-            Soluções completas para sua empresa
+            O que podemos fazer por você
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Oferecemos uma gama completa de serviços em administração e tecnologia, 
-            adaptados às necessidades específicas do seu negócio.
+            Soluções práticas e fáceis de usar para organizar sua empresa 
+            e simplificar o dia a dia do seu negócio.
           </p>
         </div>
 

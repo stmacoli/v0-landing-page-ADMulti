@@ -1,35 +1,35 @@
 "use client"
 
-import { Zap, Target, TrendingUp, Users } from "lucide-react"
+import { Zap, Target, Heart, Users } from "lucide-react"
 
 const features = [
   {
     icon: Zap,
     title: "Agilidade",
-    description: "Implementações rápidas e eficientes que minimizam o tempo de inatividade.",
-    stat: "3x",
-    statLabel: "mais rápido"
+    description: "Respostas rápidas e soluções práticas que não fazem você esperar.",
+    stat: "Rápido",
+    statLabel: "atendimento"
   },
   {
     icon: Target,
-    title: "Precisão",
-    description: "Soluções sob medida que atendem exatamente às necessidades do seu negócio.",
+    title: "Sob Medida",
+    description: "Cada solução é pensada especialmente para as necessidades do seu negócio.",
     stat: "100%",
     statLabel: "personalizado"
   },
   {
-    icon: TrendingUp,
-    title: "Crescimento",
-    description: "Estratégias que impulsionam resultados e escalam com sua empresa.",
-    stat: "47%",
-    statLabel: "de economia"
+    icon: Heart,
+    title: "Dedicação",
+    description: "Tratamos seu negócio como se fosse nosso. Seu sucesso é nosso objetivo.",
+    stat: "Total",
+    statLabel: "compromisso"
   },
   {
     icon: Users,
     title: "Parceria",
-    description: "Relacionamento próximo e comprometido com o sucesso dos nossos clientes.",
-    stat: "98%",
-    statLabel: "fidelização"
+    description: "Estamos ao seu lado em cada etapa, construindo juntos o crescimento.",
+    stat: "Sempre",
+    statLabel: "disponíveis"
   }
 ]
 
@@ -43,11 +43,11 @@ export function Features() {
             Diferenciais
           </span>
           <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-balance">
-            Por que escolher a TechAdmin?
+            Por que escolher a ADMulti?
           </h2>
           <p className="text-lg text-primary-foreground/80 leading-relaxed">
-            Nossa abordagem única combina tecnologia de ponta com atendimento 
-            humanizado para entregar resultados excepcionais.
+            Somos uma empresa nova, mas com muita vontade de fazer diferença. 
+            Nosso diferencial é o cuidado e atenção que damos a cada cliente.
           </p>
         </div>
 

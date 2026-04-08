@@ -19,19 +19,19 @@ export function Hero() {
           <div className="space-y-8 animate-in fade-in slide-in-from-left-8 duration-700">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/50 border border-primary/20">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-primary">Soluções inteligentes para sua empresa</span>
+              <span className="text-sm font-medium text-primary">Organização e tecnologia ao seu alcance</span>
             </div>
 
             <h1 className="font-[family-name:var(--font-heading)] text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight text-balance">
-              Transformamos{" "}
-              <span className="text-primary">tecnologia</span>{" "}
-              em resultados para seu negócio
+              Simplificamos a{" "}
+              <span className="text-primary">gestão</span>{" "}
+              do seu negócio
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
-              Somos especialistas em administração e T.I., oferecendo soluções 
-              completas para otimizar processos e impulsionar o crescimento 
-              da sua empresa.
+              Na ADMulti, ajudamos sua empresa a se organizar melhor usando 
+              ferramentas simples e modernas. Menos dor de cabeça, 
+              mais tempo para o que importa.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -55,16 +55,16 @@ export function Hero() {
             {/* Stats */}
             <div className="flex flex-wrap gap-8 pt-8 border-t border-border">
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
-                <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-primary">+150</p>
-                <p className="text-muted-foreground">Clientes Ativos</p>
+                <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-primary">100%</p>
+                <p className="text-muted-foreground">Dedicação</p>
               </div>
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
-                <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-primary">98%</p>
-                <p className="text-muted-foreground">Satisfação</p>
+                <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-primary">Simples</p>
+                <p className="text-muted-foreground">Soluções Práticas</p>
               </div>
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700">
-                <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-primary">10+</p>
-                <p className="text-muted-foreground">Anos de Experiência</p>
+                <p className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold text-primary">Rápido</p>
+                <p className="text-muted-foreground">Atendimento Ágil</p>
               </div>
             </div>
           </div>

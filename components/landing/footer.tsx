@@ -1,32 +1,29 @@
 import Link from "next/link"
-import { Linkedin, Instagram, Twitter, Facebook } from "lucide-react"
+import { Linkedin, Instagram, Mail } from "lucide-react"
 
 const footerLinks = {
   services: [
-    { label: "Gestão de T.I.", href: "#" },
-    { label: "Segurança Digital", href: "#" },
-    { label: "Cloud Computing", href: "#" },
-    { label: "Consultoria", href: "#" }
+    { label: "Automação de Contratos", href: "#" },
+    { label: "Agenda Digital", href: "#" },
+    { label: "Soluções em Nuvem", href: "#" },
+    { label: "Landing Pages", href: "#" }
   ],
   company: [
     { label: "Sobre Nós", href: "#sobre" },
-    { label: "Equipe", href: "#" },
-    { label: "Carreiras", href: "#" },
+    { label: "Ferramentas", href: "#" },
     { label: "Blog", href: "#" }
   ],
   support: [
-    { label: "Central de Ajuda", href: "#" },
-    { label: "Documentação", href: "#" },
-    { label: "Status", href: "#" },
-    { label: "Contato", href: "#contato" }
+    { label: "Fale Conosco", href: "#contato" },
+    { label: "WhatsApp", href: "#" },
+    { label: "FAQ", href: "#" }
   ]
 }
 
 const socialLinks = [
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Facebook, href: "#", label: "Facebook" }
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Mail, href: "#", label: "Email" }
 ]
 
 export function Footer() {
@@ -38,15 +35,15 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-6">
               <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">TA</span>
+                <span className="text-primary-foreground font-bold text-lg">AD</span>
               </div>
               <span className="font-[family-name:var(--font-heading)] font-bold text-xl">
-                TechAdmin
+                ADMulti
               </span>
             </Link>
             <p className="text-background/70 leading-relaxed mb-6 max-w-sm">
-              Transformamos tecnologia em resultados. Soluções completas em 
-              administração e T.I. para impulsionar seu negócio.
+              Soluções simples e eficientes em administração e tecnologia 
+              para organizar e impulsionar seu negócio.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social) => (
@@ -121,7 +118,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-background/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-background/60 text-sm">
-            © {new Date().getFullYear()} TechAdmin. Todos os direitos reservados.
+            © {new Date().getFullYear()} ADMulti. Todos os direitos reservados.
           </p>
           <div className="flex gap-6 text-sm">
             <Link href="#" className="text-background/60 hover:text-primary transition-colors">
@@ -129,9 +126,6 @@ export function Footer() {
             </Link>
             <Link href="#" className="text-background/60 hover:text-primary transition-colors">
               Política de Privacidade
-            </Link>
-            <Link href="#" className="text-background/60 hover:text-primary transition-colors">
-              Cookies
             </Link>
           </div>
         </div>
