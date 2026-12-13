@@ -15,7 +15,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: 'ADMulti | Software, Sistemas e Automação',
-  description: 'Clareza, controle e crescimento. Soluções em software, sistemas e automação para empresas.',
+  description: 'Sites, sistemas, organização digital e automação para pequenas e médias empresas. Clareza, controle e crescimento.',
   generator: 'v0.app',
   icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
 }
