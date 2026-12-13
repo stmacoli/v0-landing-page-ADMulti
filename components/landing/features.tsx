@@ -43,7 +43,7 @@ export function Features() {
             Diferenciais
           </span>
           <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-balance">
-            Por que escolher a TechAdmin?
+            Por que escolher a ADMulti?
           </h2>
           <p className="text-lg text-primary-foreground/80 leading-relaxed">
             Nossa abordagem única combina tecnologia de ponta com atendimento 

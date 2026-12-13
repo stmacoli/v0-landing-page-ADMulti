@@ -1,6 +1,7 @@
 "use client"
 
 import { CheckCircle2 } from "lucide-react"
+import { BrandLogo } from "./brand-logo"
 
 const highlights = [
   "Equipe certificada e especializada",
@@ -23,16 +24,9 @@ export function About() {
               <div className="aspect-square md:aspect-[4/3] bg-primary/10 rounded-2xl overflow-hidden">
                 <div className="w-full h-full flex items-center justify-center">
                   <div className="text-center p-8">
-                    <div className="w-24 h-24 mx-auto bg-primary/20 rounded-full flex items-center justify-center mb-6">
-                      <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center">
-                        <span className="text-primary-foreground font-bold text-2xl">TA</span>
-                      </div>
-                    </div>
-                    <p className="font-[family-name:var(--font-heading)] text-2xl font-bold text-primary">
-                      TechAdmin
-                    </p>
+                    <BrandLogo className="!text-5xl md:!text-6xl" />
                     <p className="text-muted-foreground mt-2">
-                      Excelência em administração e T.I.
+                      clareza, controle e crescimento
                     </p>
                   </div>
                 </div>
@@ -66,7 +60,7 @@ export function About() {
                 Mais de uma década transformando negócios
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Desde 2014, a TechAdmin tem sido referência em soluções de administração 
+                A ADMulti oferece soluções de administração 
                 e tecnologia da informação. Nossa missão é simplificar a complexidade 
                 tecnológica para que você possa focar no que realmente importa: 
                 crescer seu negócio.

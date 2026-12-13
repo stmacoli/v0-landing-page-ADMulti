@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { BrandLogo } from "./brand-logo"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 
@@ -14,12 +15,7 @@ export function Header() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center transition-transform group-hover:scale-105">
-              <span className="text-primary-foreground font-bold text-lg">TA</span>
-            </div>
-            <span className="font-[family-name:var(--font-heading)] font-bold text-xl text-foreground">
-              TechAdmin
-            </span>
+            <BrandLogo />
           </Link>
 
           {/* Desktop Navigation */}
