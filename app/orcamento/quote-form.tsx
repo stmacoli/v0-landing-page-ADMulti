@@ -11,12 +11,17 @@ function Field({ name, label, type = 'text', required = false, maxLength = 180, 
 function SelectField({ name, label, options }: { name: string; label: string; options: readonly string[] }) {
   return <label className="quote-field" htmlFor={name}><span>{label}</span><select id={name} name={name} defaultValue=""><option value="">Selecione (opcional)</option>{options.map(option => <option key={option}>{option}</option>)}</select></label>
 }
-export default function QuoteForm() {
+export default function QuoteForm({ canSubmit }: { canSubmit: boolean }) {
   const [ready, setReady] = useState(false)
   useEffect(() => { setReady(true) }, [])
   const [selected, setSelected] = useState<ServiceId[]>([])
   const [errors, setErrors] = useState<string[]>([])
   const [draft, setDraft] = useState<QuoteDraft | null>(null)
+  const [requestId, setRequestId] = useState('')
+  const [trap, setTrap] = useState('')
+  const [sending, setSending] = useState(false)
+  const [submission, setSubmission] = useState<{ protocol?: string; error?: string } | null>(null)
+  const sendingRef = useRef(false)
   const resultRef = useRef<HTMLDivElement>(null)
   const errorRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
@@ -40,19 +45,41 @@ export default function QuoteForm() {
     const issues = validateDraft(next)
     setErrors(issues)
     setDraft(issues.length ? null : next)
+    setRequestId(issues.length ? '' : crypto.randomUUID())
+    setTrap(read('websiteTrap'))
+    setSubmission(null)
     requestAnimationFrame(() => (issues.length ? errorRef : resultRef).current?.focus())
+  }
+  async function send() {
+    if (!canSubmit || !draft || !requestId || sendingRef.current || submission?.protocol) return
+    sendingRef.current = true
+    setSending(true)
+    setSubmission(null)
+    try {
+      const response = await fetch('/api/orcamentos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ requestId, draft, websiteTrap: trap }) })
+      const result = await response.json()
+      if (!response.ok || typeof result.protocol !== 'string') throw new Error(response.status === 429 ? 'Muitas tentativas. Aguarde antes de reenviar.' : 'Não foi possível confirmar o envio. Tente novamente sem alterar os dados.')
+      setSubmission({ protocol: result.protocol })
+      formRef.current?.reset()
+      setDraft(null)
+      setSelected([])
+      setRequestId('')
+    } catch (error) { setSubmission({ error: error instanceof Error ? error.message : 'Envio não confirmado. Tente novamente.' }) }
+    finally { sendingRef.current = false; setSending(false) }
   }
   function reset() {
     formRef.current?.reset()
     setSelected([])
     setDraft(null)
+    setRequestId('')
+    setSubmission(null)
     setErrors([])
     requestAnimationFrame(() => formRef.current?.querySelector<HTMLInputElement>('input')?.focus())
   }
   const has = (id: ServiceId) => selected.includes(id)
   return <div className="quote-layout">
-    <form ref={formRef} className="quote-form" onSubmit={review} onChange={() => { setDraft(null); setErrors([]) }}>
-      <fieldset disabled={!ready} className="quote-form-fields" aria-label="Formulário de orçamento">
+    <form ref={formRef} className="quote-form" onSubmit={review} onChange={() => { setDraft(null); setErrors([]); setSubmission(null); setRequestId('') }}>
+      <fieldset disabled={!ready || sending} className="quote-form-fields" aria-label="Formulário de orçamento">
       <noscript><p>Ative o JavaScript para utilizar esta prévia. Nenhum dado será enviado.</p></noscript>
       <div className="quote-block">
         <p className="eyebrow">01 / SOLUÇÕES</p>
@@ -67,8 +94,9 @@ export default function QuoteForm() {
         <p className="eyebrow">02 / SEU NEGÓCIO</p>
         <h2>Dados para contato</h2><p>Informe pelo menos um canal de contato. Campos com * são obrigatórios.</p>
         <div className="quote-grid">
-          <Field name="company" label="Empresa ou profissional" required autoComplete="organization" />
-          <Field name="contact" label="Seu nome" required autoComplete="name" />
+          <Field name="company" label="Empresa (opcional)" autoComplete="organization" />
+          <Field name="contact" label="Responsável" required autoComplete="name" />
+          <div hidden aria-hidden="true"><label htmlFor="websiteTrap">Não preencher</label><input id="websiteTrap" name="websiteTrap" tabIndex={-1} autoComplete="off" /></div>
           <Field name="email" label="E-mail" type="email" autoComplete="email" maxLength={254} />
           <Field name="whatsapp" label="WhatsApp com DDD" type="tel" autoComplete="tel" maxLength={30} />
         </div>
@@ -93,11 +121,11 @@ export default function QuoteForm() {
       </div>
       <div className="quote-block">
         <p className="eyebrow">04 / REVISÃO</p><h2>Revise sua solicitação</h2>
-        <p id="quote-privacy">Nesta prévia, os dados ficam apenas na memória desta página e não são enviados nem armazenados pela ADMulti. Não informe senhas, documentos pessoais ou informações sensíveis. Use dados fictícios para testar.</p>
-        <label className="quote-consent"><input type="checkbox" name="privacy" required aria-describedby="quote-privacy" /><span>Li e compreendi o aviso desta prévia. *</span></label>
+        <p id="quote-privacy">{canSubmit ? 'A ADMulti utiliza os dados informados para analisar e responder à solicitação de orçamento. Eles serão processados no site e registrados em uma planilha privada do Google. O envio não autoriza marketing. Para dúvidas ou solicitações sobre seus dados, escreva para barreda@admulti.com.br. Não informe senhas, documentos ou informações sensíveis.' : 'Nesta prévia, os dados ficam apenas na memória desta página e não são enviados nem armazenados pela ADMulti. Não informe senhas, documentos pessoais ou informações sensíveis. Use dados fictícios para testar.'}</p>
+        <label className="quote-consent"><input type="checkbox" name="privacy" required aria-describedby="quote-privacy" /><span>Li e compreendi o aviso de privacidade. *</span></label>
         {errors.length > 0 && <div ref={errorRef} tabIndex={-1} role="alert" className="quote-error"><strong>Confira os campos:</strong><ul>{errors.map(error => <li key={error}>{error}</li>)}</ul></div>}
         <div className="button-row"><button className="button primary" type="submit">Revisar solicitação</button><button type="button" className="button secondary" onClick={reset}>Limpar</button></div>
-        <p className="quote-note">Modo de demonstração: o envio real será disponibilizado após a integração.</p>
+        <p className="quote-note">{canSubmit ? 'Revise as informações e confirme o envio no resumo.' : 'Modo de demonstração: o envio real depende da ativação da integração.'}</p>
       </div>
       </fieldset>
     </form>
@@ -108,9 +136,12 @@ export default function QuoteForm() {
       </div>
       {draft && <div className="quote-summary" ref={resultRef} tabIndex={-1} aria-live="polite">
         <p className="eyebrow">REVISÃO LOCAL</p><h2>Solicitação pronta para revisão</h2>
-        <p><strong>Não enviada.</strong> Nenhum protocolo foi gerado.</p>
-        <dl>{([['Empresa', draft.company], ['Contato', draft.contact], ['E-mail', draft.email], ['WhatsApp', draft.whatsapp], ['Necessidade', draft.details], ['Investimento', draft.budget], ['Prazo', draft.deadline], ...selectedDetails(draft)] as [string, string][]).filter(([,value]) => value).map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <p><strong>Não enviada.</strong> Confira os dados antes de confirmar.</p>
+        <dl>{([['Empresa', draft.company], ['Responsável', draft.contact], ['E-mail', draft.email], ['WhatsApp', draft.whatsapp], ['Necessidade', draft.details], ['Investimento', draft.budget], ['Prazo', draft.deadline], ...selectedDetails(draft)] as [string, string][]).filter(([,value]) => value).map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        {canSubmit && <button className="button primary" type="button" disabled={sending} onClick={send}>{sending ? 'Enviando…' : 'Confirmar e enviar'}</button>}
+        {submission?.error && <p role="alert" className="quote-error">{submission.error}</p>}
       </div>}
+      {submission?.protocol && <div className="quote-summary" role="status"><h2>Solicitação recebida</h2><p>Seu protocolo: <strong>{submission.protocol}</strong></p><p>Vamos analisar sua necessidade. Nenhum preço ou contratação foi confirmado.</p></div>}
     </aside>
   </div>
 }

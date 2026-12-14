@@ -20,14 +20,13 @@ export type QuoteDraft = {
 export function validateDraft(draft: QuoteDraft): string[] {
   const errors: string[] = []
   if (!draft.services.length || draft.services.some(id => !services.some(s => s.id === id))) errors.push('Selecione ao menos uma solução válida.')
-  if (!draft.company.trim()) errors.push('Informe o nome da empresa ou do profissional.')
-  if (!draft.contact.trim()) errors.push('Informe seu nome.')
+  if (!draft.contact.trim()) errors.push('Informe o nome do responsável.')
   if (!draft.email.trim() && !draft.whatsapp.trim()) errors.push('Informe um e-mail ou WhatsApp.')
   if (draft.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) errors.push('Confira o endereço de e-mail.')
   if (draft.whatsapp.trim() && (!/^[+\d()\s.-]+$/.test(draft.whatsapp) || !/^\d{10,15}$/.test(draft.whatsapp.replace(/\D/g, '')))) errors.push('Confira o telefone, incluindo DDD.')
   if (!draft.details.trim()) errors.push('Descreva brevemente sua necessidade.')
   if (draft.services.includes('nfc') && (!draft.nfcQuantity || !/^\d+$/.test(draft.nfcQuantity) || Number(draft.nfcQuantity) < 1 || Number(draft.nfcQuantity) > 100000)) errors.push('Informe uma quantidade NFC entre 1 e 100.000.')
-  if (!draft.privacyAcknowledged) errors.push('Confirme a ciência do aviso de privacidade desta prévia.')
+  if (!draft.privacyAcknowledged) errors.push('Confirme a ciência do aviso de privacidade.')
   return errors
 }
 export function selectedDetails(draft: QuoteDraft): [string, string][] {

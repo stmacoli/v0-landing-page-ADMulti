@@ -11,3 +11,6 @@ test('exige quantidade NFC somente se selecionado', () => { assert.ok(validateDr
 test('rejeita quantidade NFC fracionária, zero ou excessiva', () => { for (const nfcQuantity of ['0','1.5','100001']) assert.ok(validateDraft({...valid,services:['nfc'],nfcQuantity}).length) })
 test('exige serviço e ciência do aviso', () => assert.equal(validateDraft({...valid,services:[],privacyAcknowledged:false}).length,2))
 test('não inclui detalhes de serviço desmarcado', () => assert.deepEqual(selectedDetails({...valid,nfcQuantity:'5',websiteType:'Landing page'}), [['Tipo de site','Landing page']]))
+
+test('aceita empresa vazia', () => assert.deepEqual(validateDraft({...valid,company:''}),[]))
+test('exige responsável mesmo sem empresa', () => assert.ok(validateDraft({...valid,company:'',contact:' '}).some(e => e.includes('responsável'))))
