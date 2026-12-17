@@ -3,7 +3,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { BrandLogo } from "./brand-logo"
-const links = [{ label: "Serviços", href: "/#servicos" }, { label: "Projetos", href: "/#projetos" }, { label: "Sobre", href: "/#sobre" }]
+const links = [{ label: "Serviços", href: "/#servicos" }, { label: "Projetos", href: "/#projetos" }, { label: "Sobre", href: "/#sobre" }, { label: "Portfólio", href: "/portfolio/" }]
 export function Header() {
  const [open,setOpen] = useState(false)
  return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
