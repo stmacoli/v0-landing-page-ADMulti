@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Fale com a ADMulti, conheça os serviços e acesse o portfólio.",
 }
 
-const whatsapp = "https://wa.me/5511962490108?text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20os%20servi%C3%A7os%20da%20ADMulti."
+const whatsapp = "https://wa.me/5511994474997?text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20os%20servi%C3%A7os%20da%20ADMulti."
 
 const links = [
   { label: "Conhecer os serviços", href: "/#servicos", icon: Globe },
