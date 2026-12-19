@@ -92,5 +92,5 @@ export function mensagemWhatsapp(solucao: Solucao) {
   const texto = solucao.status === "em-validacao"
     ? "Olá! Tenho interesse em conhecer " + solucao.nome + " da ADMulti e gostaria de saber mais sobre a fase de validação."
     : "Olá! Gostaria de conversar sobre " + solucao.nome + " da ADMulti e solicitar um orçamento."
-  return "https://wa.me/5511962490108?text=" + encodeURIComponent(texto)
+  return "https://wa.me/5511994474997?text=" + encodeURIComponent(texto)
 }
