@@ -6,7 +6,7 @@ O painel apresenta totais distintos de redirecionamentos, visualizações, cliqu
 ## Acesso
 1. Configure o projeto ADMulti dedicado, com Supabase Auth e e-mail/senha.
 2. Crie a conta administrativa no painel Auth do Supabase (não envie a senha pelo chat e não a grave no código).
-3. Confirme o UUID da conta criada e acrescente-o à tabela `admulti_private.analytics_admins` somente após aprovação da identidade. Nenhum usuário possui acesso por padrão; autenticação sem autorização não concede acesso.
+3. Confirme o UUID da conta criada e acrescente-o à tabela `admulti_private.analytics_admins` somente após aprovação da identidade. A permissão temporária expira por padrão em duas horas (migração 004). Autorizações permanentes exigem senha forte, sessões antigas revogadas e confirmação explícita. Nenhum usuário possui acesso por padrão; autenticação sem autorização não concede acesso.
 4. Configure apenas na prévia: `ADMULTI_DASHBOARD_ENABLED=true`, `ADMULTI_DASHBOARD_PUBLISHABLE_KEY` com a chave publicável moderna do projeto, além da URL Supabase já configurada. Não use chave de serviço.
 5. As sessões do painel duram até 30 minutos, cookie HTTP-only, Secure, SameSite=Strict. Não há renovação automática nem cadastro público no painel. Para revogar acesso, remova a entrada de autorização via administração do banco após confirmação.
 6. Antes de publicar, valide login com conta autorizada e com conta sem inscrição na lista, expiração, logout e filtros. Não exponha eventos brutos nem permita cadastro automático de administradores.
