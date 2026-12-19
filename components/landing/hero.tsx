@@ -13,11 +13,11 @@ export function Hero() {
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">Sites, links inteligentes, soluções NFC, indicadores e suporte para pequenas empresas. Tecnologia adequada à realidade do seu negócio.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#servicos" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Conheça nossos produtos <ArrowRight size={17} aria-hidden="true" /></a>
-            <a href="#contato" className="inline-flex min-h-12 items-center rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold hover:bg-accent">Vamos conversar</a>
+            <a href="#contato" className="inline-flex min-h-12 items-center rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold hover:bg-accent">Ver opções de contato</a>
           </div>
         </div>
         <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
-          <div className="flex items-start justify-between gap-4 border-b border-border pb-5">
+          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 border-b border-border pb-5">
             <div className="flex items-center gap-3">
               <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent text-primary"><Link2 size={26} aria-hidden="true" /></span>
               <div><BrandLogo className="!text-xl" /><p className="mt-1 text-sm font-medium text-muted-foreground">Links</p></div>

@@ -14,6 +14,11 @@ const nextConfig = {
         ],
       },
       {
+        // All assets in this directory use versioned filenames.
+        source: '/case-media/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/admin/:path*',
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },

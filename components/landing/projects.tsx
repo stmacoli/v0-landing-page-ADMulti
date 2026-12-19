@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { studioCase } from "@/lib/site/cases"
+import { StudioCaseImage } from "./studio-case-image"
 import { portfolioPath } from "@/lib/site/navigation"
 
 export function Projects({ asPage = false }: { asPage?: boolean }) {
@@ -14,7 +15,7 @@ export function Projects({ asPage = false }: { asPage?: boolean }) {
         <p className="mt-4 max-w-2xl text-muted-foreground">Conheça como aplicamos tecnologia a necessidades de negócios reais.</p>
         <article className="mt-9 grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-[1.1fr_0.9fr]">
           <div className="flex items-center bg-secondary/60 p-3 sm:p-6">
-            <img src={studioCase.screenshot} alt={studioCase.screenshotAlt} width={1910} height={943} loading="lazy" className="h-auto w-full rounded-md border border-border shadow-sm" />
+            <StudioCaseImage className="rounded-md" />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8">
             <p className="text-sm font-medium text-primary">{studioCase.category} · Site publicado</p>
