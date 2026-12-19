@@ -1,13 +1,33 @@
-import { ArrowUpRight, Globe, Database, Film } from "lucide-react"
-const projects = [
- {icon:Globe,name:"Studio Zileide Rocha",type:"Projeto para cliente",category:"Presença digital",description:"Site institucional e iniciativas de organização e presença digital para um negócio local.",href:"/portfolio/projetos/studio-zileide-rocha/"},
- {icon:Database,name:"Data Manager",type:"Projeto técnico",category:"Dados e automação",description:"Ferramentas para organização, auditoria e processamento de acervos digitais.",href:"/portfolio/projetos/dropbox-manager/"},
- {icon:Film,name:"CinemaClube",type:"Projeto pessoal",category:"Desenvolvimento web",description:"Aplicação colaborativa para organizar sessões de filmes, indicações e avaliações.",href:"/portfolio/projetos/cinemaclube/"},
-]
-export function Projects() {
- return <section id="projetos" aria-labelledby="projects-title" className="scroll-mt-24 border-y border-border py-16 md:py-24"><div className="mx-auto max-w-6xl px-5 md:px-8">
-  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Projetos selecionados</p><h2 id="projects-title" className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Tecnologia na prática.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Uma seleção de trabalhos e projetos que demonstram nossa experiência em desenvolvimento e organização digital.</p>
-  <div className="mt-10 grid gap-4 md:grid-cols-3">{projects.map(({icon:Icon,...project})=><article key={project.name} className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-6"><div className="mb-5 flex items-center justify-between gap-3"><Icon size={28} strokeWidth={1.5} className="shrink-0 text-primary" aria-hidden="true"/><span className="text-right text-xs font-medium text-muted-foreground">{project.type}</span></div><p className="mb-2 text-xs text-primary">{project.category}</p><h3 className="font-heading text-xl font-semibold">{project.name}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>{project.href&&<a href={project.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Ver estudo de caso <ArrowUpRight size={16} aria-hidden="true"/></a>}</article>)}</div>
-  <a href="/portfolio/" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Conheça o portfólio profissional <ArrowUpRight size={16} aria-hidden="true"/></a>
- </div></section>
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { studioCase } from "@/lib/site/cases"
+import { portfolioPath } from "@/lib/site/navigation"
+
+export function Projects({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? "h1" : "h2"
+  const CaseHeading = asPage ? "h2" : "h3"
+  return (
+    <section id="projetos" aria-labelledby="projects-title" className="scroll-mt-24 border-b border-border py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        {!asPage && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Cases de clientes</p>}
+        <Heading id="projects-title" className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">{asPage ? "Cases de clientes" : "Tecnologia na prática."}</Heading>
+        <p className="mt-4 max-w-2xl text-muted-foreground">Conheça como aplicamos tecnologia a necessidades de negócios reais.</p>
+        <article className="mt-9 grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-[1.1fr_0.9fr]">
+          <div className="flex items-center bg-secondary/60 p-3 sm:p-6">
+            <img src={studioCase.screenshot} alt={studioCase.screenshotAlt} width={1910} height={943} loading="lazy" className="h-auto w-full rounded-md border border-border shadow-sm" />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-8">
+            <p className="text-sm font-medium text-primary">{studioCase.category} · Site publicado</p>
+            <CaseHeading className="mt-3 font-heading text-2xl font-bold tracking-tight">{studioCase.name}</CaseHeading>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{studioCase.summary}</p>
+            <Link href={studioCase.href} className="mt-6 inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Conhecer o case <ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
+        </article>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {!asPage && <Link href="/cases" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Ver cases de clientes <ArrowRight size={16} aria-hidden="true" /></Link>}
+          <a href={portfolioPath} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary hover:underline">Projetos técnicos e pessoais no portfólio profissional <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+  )
 }

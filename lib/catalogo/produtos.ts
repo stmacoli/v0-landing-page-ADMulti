@@ -34,7 +34,7 @@ export const products: readonly Product[] = [
       {label: "SEO local", href: "/servicos/presenca-digital/seo-local", description: "Melhore a qualidade das informações sobre seu negócio."},
       {label: "Domínio e hospedagem", href: "/servicos/presenca-digital/dominios-e-hospedagem", description: "Estrutura para publicar seu site."},
       {label: "E-mail profissional", href: "/servicos/presenca-digital/email-profissional", description: "Comunicação com a identidade da empresa."},
-      {label: "Studio Zileide Rocha", href: "/portfolio/projetos/studio-zileide-rocha/", description: "Conheça um projeto de presença digital para um negócio local."},
+      {label: "Studio Zileide Rocha", href: "/cases/studio-zileide-rocha", description: "Conheça um projeto de presença digital para um negócio local."},
     ], related: ["links", "analytics", "support"],
   },
   {
@@ -84,7 +84,7 @@ export const products: readonly Product[] = [
     status: "Em evolução",
     availability: "A infraestrutura inicial já é utilizada internamente pela ADMulti. A oferta comercial e o acesso individualizado por cliente ainda estão em definição. Não identificamos pessoas nem garantimos conversões.",
     cta: "Conversar sobre Analytics",
-    resources: [{label: "ADMulti Links", href: "/servicos/links", description: "Conheça uma das soluções que integra o monitoramento."}, {label: "ADMulti NFC", href: "/servicos/nfc", description: "Entenda como peças identificadas podem integrar os acessos."}],
+    resources: [{label: "ADMulti Links", href: "/servicos/links", description: "Conheça uma das soluções que integra o monitoramento."}, {label: "ADMulti NFC", href: "/servicos/nfc", description: "Entenda como peças identificadas podem integrar os acessos."}, {label: "Privacidade e métricas", href: "/privacidade", description: "Entenda o funcionamento da coleta própria e as opções de preferência."}],
     related: ["links", "nfc", "webs"],
   },
   {
