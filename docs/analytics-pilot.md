@@ -25,11 +25,11 @@ A jornada só é associada por UUID aleatório, após escolha voluntária, na ab
 1. Provisionar um projeto Supabase dedicado exclusivamente à ADMulti e verificar o plano/custos. Não reaproveitar a base CinemaClube.
 2. Aplicar `db/001_admulti_analytics.sql` no projeto dedicado e habilitar a Data API. Verificar que as funções anon e authenticated não conseguem acessar os registros e que a chave de servidor pode inserir e ler.
 3. Aplicar `db/002_analytics_retention.sql` e conferir o agendamento diário. A retenção inicial proposta é 90 dias para eventos. Não publicar a coleta sem confirmar a rotina.
-4. Configurar **somente no ambiente de prévia da branch de analytics** e redeployar:
+4. Implantar a função Edge `admulti-ingest` com autenticação própria, substituindo o marcador __INGEST_TOKEN_SHA256__ apenas na implantação pelo hash SHA-256 de um token aleatório dedicado de 256 bits. A função usa a chave de servidor disponível no ambiente interno do Supabase; ela nunca sai do Supabase.
+5. Configurar **somente no ambiente de prévia da branch de analytics** e redeployar:
    - `ADMULTI_ANALYTICS_SUPABASE_URL` (URL HTTPS do projeto)
-   - `ADMULTI_ANALYTICS_SUPABASE_SECRET_KEY` (chave de servidor `sb_secret_…`, utilizar variável sensível)
+   - `ADMULTI_ANALYTICS_INGEST_TOKEN` (token dedicado de 64 caracteres hexadecimais, utilizar variável sensível)
    - `ADMULTI_ANALYTICS_ENABLED=true`
-   - Somente para projetos legados: `ADMULTI_ANALYTICS_SUPABASE_SERVICE_ROLE_KEY` (JWT de servidor) em vez da chave nova.
    
 Não adicionar chaves ao Git, variáveis NEXT_PUBLIC, páginas, logs ou prompts. A aplicação registra falhas sem expor o corpo de erros ou credenciais. Escrita de redirecionamentos em segundo plano possui tempo de operação limitado; falha na escrita não altera o redirecionamento. A API rejeita origem cruzada, tipos e tamanho não permitidos. Filtros básicos de automação não eliminam todo tráfego inválido. Antes de ativar em produção, configurar limites contra abuso de endpoints públicos e revisar o aviso de privacidade e os mecanismos de retenção. Para desligar a coleta, definir `ADMULTI_ANALYTICS_ENABLED=false` e redeployar; as rotas continuam funcionando.
 

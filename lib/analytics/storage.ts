@@ -4,8 +4,8 @@ import type { AnalyticsEvent } from "./model"
 function credentials(): { url: string; key: string } | null {
   if (process.env.ADMULTI_ANALYTICS_ENABLED !== "true") return null
   const raw = process.env.ADMULTI_ANALYTICS_SUPABASE_URL
-  const key = process.env.ADMULTI_ANALYTICS_SUPABASE_SECRET_KEY || process.env.ADMULTI_ANALYTICS_SUPABASE_SERVICE_ROLE_KEY
-  if (!raw || !key || (!key.startsWith("sb_secret_") && !key.startsWith("eyJ"))) return null
+  const key = process.env.ADMULTI_ANALYTICS_INGEST_TOKEN
+  if (!raw || !key || !/^[0-9a-f]{64}$/.test(key)) return null
   try {
     const url = new URL(raw)
     if (url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co") || url.pathname !== "/" || url.search || url.hash || url.username || url.password) return null
@@ -47,17 +47,15 @@ export async function persistEvent(event: AnalyticsEvent, headers: Headers): Pro
     country: country(headers),
   }
   try {
-    const response = await fetch(config.url + "/rest/v1/admulti_analytics_events?on_conflict=id", {
+    const response = await fetch(config.url + "/functions/v1/admulti-ingest", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: config.key,
-        ...(config.key.startsWith("eyJ") ? { Authorization: "Bearer " + config.key } : {}),
-        Prefer: "resolution=ignore-duplicates,return=minimal",
+        "x-admulti-ingest-token": config.key,
       },
       body: JSON.stringify(row),
       cache: "no-store",
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(5000),
     })
     if (!response.ok) console.error("[admulti-analytics] write failed", response.status)
     return response.ok
