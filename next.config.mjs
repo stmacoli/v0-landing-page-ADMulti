@@ -41,9 +41,6 @@ const nextConfig = {
       { source: '/projetos/:path*', destination: '/portfolio/projetos/:path*', permanent: false },
     ]
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },
