@@ -1,0 +1,18 @@
+# ADMulti Analytics — comportamento no site (piloto ADM-0001)
+
+## Coleta e limites
+
+- O coletor próprio registra visualização das rotas comerciais declaradas em `SITE_ROUTES`: home, links, serviços e subpáginas, cases, sobre e contato. A categoria do portfólio é preservada para rotas atendidas pelo coletor institucional; o site separado do portfólio não foi instrumentado. Páginas de acesso privado, API, privacidade, rotas desconhecidas e a página de redirecionamento do Studio não entram nas métricas de navegação.
+- Destinos de cliques são classificados no navegador: WhatsApp profissional, e-mail, contato, serviços, cases, portfólio, vCard e site do cliente vinculado como case. Não coletamos texto, endereço completo de destino, número de telefone visitado, query string, coordenadas, cookies de terceiros ou gravação de tela.
+- Origem de tráfego é uma categoria permitida (Google, Instagram, Facebook, LinkedIn, outras buscas, campanhas, referências, direto, interno, QR/NFC); a URL de referência e parâmetros originais nunca são enviados. A origem é estimativa, não prova a proveniência nem mede impressão ou atividade dentro de redes externas. Eventos anteriores sem origem são classificados como não classificados.
+- Somente após autorização na aba atual, um identificador aleatório temporário (30 min de inatividade) permite relacionar eventos. A coleta adicional mede o intervalo de página visível desde o início da amostra até a primeira ocultação, saída ou navegação, em faixas de 5 s, máximo 600 s, e maior faixa de rolagem disponível (0/25/50/75/100%). Descartamos amostras de menos de 1 s. Não é tempo de atenção e não mede retornos à mesma página depois da primeira ocultação. Uma página sem espaço de rolagem é integralmente visível e recebe 100%. A amostra iniciada após a autorização no rodapé pode ter profundidade inicial alta.
+- A autorização anterior para sequência não é reutilizada: v2 pede nova escolha. Somente métricas básicas, desativação, DNT e GPC são respeitados; não autenticamos visitantes. Não inferimos conversões ou pessoas únicas.
+- A nova seção do portal /cliente/analytics apresenta origem de visualizações/cliques, tempo visível médio, % de amostras que atingiram 75% e amostras por página. Sem amostras, não há médias fictícias. Acesso por sessão autorizada e isolamento ADM-0001 continuam iguais; os dados da placa do Studio ficam fora.
+- Não há integração de API com Google, Instagram ou GA4 nesta etapa. O aviso de privacidade foi atualizado; o Vercel Analytics existente é um serviço independente, não controlado pelas preferências do coletor próprio.
+
+## Operação
+
+- Migração remota 20261219233407_admulti_analytics_site_behavior.sql. Mudança aditiva compatível com os eventos existentes; não reclassifica histórico e preserva quota, retenção de 90 dias, redirecionamentos e acesso anterior.
+- Atualizar funções Edge `admulti-ingest` (preview) e `admulti-ingest-production` (produção) com template do repositório, preservando os digests existentes e substituindo a variável de ambiente alvo. Nunca gravar digests substituídos no repositório. Validação repete os limites de payload, origem, rota e amostra.
+- A versão anterior do site pode ser restaurada mantendo o banco expandido e os coletores compatíveis. Os eventos reais não devem ser excluídos.
+- QA: os testes Node/TypeScript e build validam rotas, classificação, privacidade, gateway, portal e dados agregados; teste PostgreSQL local verifica formato novo, retrocompatibilidade e isolamento de tenant/ambiente. Consulta somente de leitura no banco remoto verifica agregados e acessos recusados.

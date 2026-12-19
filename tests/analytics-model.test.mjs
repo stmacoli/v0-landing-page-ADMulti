@@ -32,7 +32,7 @@ test("attribution cannot register arbitrary pieces or sources", () => {
 })
 test("route categories do not include arbitrary personal paths or URL queries", () => {
   assert.equal(normalizeRoute("/links/"), "/links")
-  assert.equal(normalizeRoute("/servicos/webs"), "/servicos")
+  assert.equal(normalizeRoute("/servicos/webs"), "/servicos/webs")
   assert.equal(normalizeRoute("/portfolio/projetos/other"), "/portfolio")
   assert.equal(normalizeRoute("/private/customer-341"), null)
   assert.equal(normalizeRoute("/links?email=x@y.com"), null)
