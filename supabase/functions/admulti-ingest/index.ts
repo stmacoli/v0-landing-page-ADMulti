@@ -16,10 +16,17 @@ async function authorized(request: Request): Promise<boolean> {
   return difference === 0
 }
 
+const SITE_ROUTES = ["/", "/links", "/servicos", "/portfolio", "/servicos/webs", "/servicos/links", "/servicos/nfc", "/servicos/analytics", "/servicos/support", "/servicos/presenca-digital", "/servicos/presenca-digital/google", "/servicos/presenca-digital/sites", "/servicos/presenca-digital/dominios-e-hospedagem", "/servicos/presenca-digital/email-profissional", "/servicos/presenca-digital/seo-local", "/servicos/presenca-digital/cartoes-nfc", "/servicos/presenca-digital/plaquetas-nfc", "/servicos/presenca-digital/chaveiros-nfc", "/cases", "/cases/studio-zileide-rocha", "/sobre", "/contato"]
+const SITE_ACTIONS = ["whatsapp", "services", "portfolio", "save_contact", "home", "email", "contact", "cases", "client_website"]
+const SOURCES = ["direct", "internal", "google", "instagram", "facebook", "linkedin", "other_search", "other_campaign", "referral", "qr", "nfc"]
+
 function validate(v: unknown): Record<string, unknown> | null {
   if (!v || typeof v !== "object" || Array.isArray(v)) return null
   const r = v as Record<string, unknown>
-  const keys = ["id", "kind", "route", "piece", "channel", "action", "session_id", "device_type", "country"]
+  const base = ["id", "kind", "route", "piece", "channel", "action", "session_id", "device_type", "country"]
+  const extra = ["source","visible_seconds","scroll_depth"]
+  const modern = extra.some(k=>Object.prototype.hasOwnProperty.call(r,k))
+  const keys = modern ? [...base,...extra] : base
   if (Object.keys(r).length !== keys.length || Object.keys(r).some(k => !keys.includes(k))) return null
   if (!validUuid(r.id) || !["qr", "nfc", "unknown"].includes(String(r.channel))) return null
   if (r.piece !== null && !["adm-001", "szr-google-001"].includes(String(r.piece))) return null
@@ -28,17 +35,28 @@ function validate(v: unknown): Record<string, unknown> | null {
   if (!["mobile", "desktop", "tablet", "unknown"].includes(String(r.device_type))) return null
   if (r.country !== null && (typeof r.country !== "string" || !/^[A-Z]{2}$/.test(r.country))) return null
   if (r.kind === "redirect_open") {
-    if (r.session_id !== null || r.piece === null) return null
+    if (modern || r.session_id !== null || r.piece === null) return null
     const expected = r.channel === "unknown" ? "/studiozileiderocha/links" : "/c/" + r.piece + "/" + r.channel
     const legacy = r.piece === "adm-001" && r.channel === "qr" && r.route === "/c/adm-001"
     if (!legacy && r.route !== expected) return null
     if (r.channel === "unknown" && r.piece !== "szr-google-001") return null
     if (r.action !== (r.piece === "szr-google-001" ? "google_review" : null)) return null
-  } else if (r.kind === "page_view") {
-    if (r.action !== null || !["/", "/links", "/servicos", "/portfolio"].includes(String(r.route))) return null
-  } else if (r.kind === "link_click") {
-    if (r.route !== "/links" || !["whatsapp", "services", "portfolio", "save_contact", "home"].includes(String(r.action))) return null
-  } else return null
+  } else {
+    if (r.piece !== null && r.piece !== "adm-001") return null
+    const routes=modern?SITE_ROUTES:["/","/links","/servicos","/portfolio"]
+    if (typeof r.route!=="string" || !routes.includes(r.route)) return null
+    if (modern && (typeof r.source!=="string" || !SOURCES.includes(r.source) ||
+      ((r.source==="nfc"||r.source==="qr")&&(r.piece!=="adm-001"||r.source!==r.channel)) ||
+      (r.piece==="adm-001"&&r.channel!=="unknown"&&r.source!==r.channel))) return null
+    if (r.kind === "page_view") {
+      if (r.action !== null) return null
+    } else if (r.kind === "link_click") {
+      if (typeof r.action!=="string" || !(modern?SITE_ACTIONS:["whatsapp","services","portfolio","save_contact","home"]).includes(r.action) || (!modern && r.route!=="/links")) return null
+    } else if (r.kind === "engagement") {
+      if (!modern || r.action!==null || !validUuid(r.session_id) || typeof r.visible_seconds!=="number" || !Number.isInteger(r.visible_seconds) || r.visible_seconds<0 || r.visible_seconds>600 || r.visible_seconds%5!==0 || typeof r.scroll_depth!=="number" || ![0,25,50,75,100].includes(r.scroll_depth)) return null
+    } else return null
+    if (modern && r.kind!=="engagement" && (r.visible_seconds!==null||r.scroll_depth!==null)) return null
+  }
   return Object.fromEntries(keys.map(key => [key, r[key]]))
 }
 

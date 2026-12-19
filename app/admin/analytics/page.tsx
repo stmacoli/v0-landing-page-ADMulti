@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "ADMulti Analytics | Painel privado", robots: { index: false, follow: false, noarchive: true } }
 type Query = Record<string,string|string[]|undefined>
 const fmt = (n: number) => n.toLocaleString("pt-BR")
-const labels: Record<string,string> = { whatsapp: "WhatsApp", services: "Serviços", portfolio: "Portfólio", save_contact: "Salvar contato", home: "Página inicial", google_review: "Abrir avaliação Google", mobile: "Celular", desktop: "Computador", tablet: "Tablet", unknown: "Desconhecido", "/": "Página comercial", "/links": "ADMulti Links", "/servicos": "Serviços", "/portfolio": "Portfólio" }
+const labels: Record<string,string> = { whatsapp: "WhatsApp", services: "Serviços", portfolio: "Portfólio", save_contact: "Salvar contato", home: "Página inicial", google_review: "Abrir avaliação Google", email:"E-mail", contact:"Página de contato", cases:"Cases", client_website:"Site do cliente", mobile: "Celular", desktop: "Computador", tablet: "Tablet", unknown: "Desconhecido", "/": "Página comercial", "/links": "ADMulti Links", "/servicos": "Serviços", "/portfolio": "Portfólio" }
 const label = (key: string) => labels[key] ?? key
 const shell = "rounded-2xl border border-border bg-card shadow-sm"
 const field = "w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-primary/30"

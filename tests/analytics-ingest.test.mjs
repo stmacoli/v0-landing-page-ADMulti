@@ -28,5 +28,16 @@ test("Edge gateway authenticates and forwards only allowed events", async () => 
     assert.equal(writes[0].url, "https://test.supabase.co/rest/v1/admulti_analytics_events?on_conflict=id")
     assert.deepEqual(JSON.parse(writes[0].body), {...valid,environment:"production"})
     assert.equal(writes[0].headers["x-admulti-ingest-token"], undefined)
+    const modern={...valid,kind:"page_view",route:"/servicos/webs",piece:null,channel:"unknown",source:"google",visible_seconds:null,scroll_depth:null}
+    const sample={...modern,kind:"engagement",session_id:"fd2b084a-865e-4e6e-8fc0-16e9dd8de634",visible_seconds:30,scroll_depth:75}
+    const click={...modern,kind:"link_click",action:"email"}
+    for(const event of [modern,sample,click]) {
+      assert.equal((await handler(request(event))).status,204)
+      assert.deepEqual(JSON.parse(writes.at(-1).body),{...event,environment:"production"})
+    }
+    for(const event of [{...sample,session_id:null},{...sample,visible_seconds:1000},{...sample,scroll_depth:44},{...sample,source:"nfc"},{...modern,piece:"szr-google-001",channel:"qr",source:"qr"},{...modern,route:"/admin/analytics"},{...modern,source:"http://private.example"},{...modern,referrer:"private"}]) {
+      assert.equal((await handler(request(event))).status,400)
+    }
+    assert.equal(writes.length,4)
   } finally { globalThis.fetch = originalFetch; globalThis.Deno = originalDeno }
 })

@@ -45,6 +45,7 @@ export async function persistEvent(event: AnalyticsEvent, headers: Headers): Pro
     session_id: event.session,
     device_type: device(headers),
     country: country(headers),
+    ...(event.source ? { source: event.source, visible_seconds: event.visible_seconds ?? null, scroll_depth: event.scroll_depth ?? null } : {}),
   }
   try {
     const response = await fetch(config.url + "/functions/v1/" + (process.env.ADMULTI_ANALYTICS_ENVIRONMENT === "production" ? "admulti-ingest-production" : "admulti-ingest"), {
