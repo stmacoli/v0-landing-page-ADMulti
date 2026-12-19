@@ -1,88 +1,10 @@
-"use client"
-
-import { Zap, Target, TrendingUp, Users } from "lucide-react"
-
-const features = [
-  {
-    icon: Zap,
-    title: "Agilidade",
-    description: "Implementações rápidas e eficientes que minimizam o tempo de inatividade.",
-    stat: "3x",
-    statLabel: "mais rápido"
-  },
-  {
-    icon: Target,
-    title: "Precisão",
-    description: "Soluções sob medida que atendem exatamente às necessidades do seu negócio.",
-    stat: "100%",
-    statLabel: "personalizado"
-  },
-  {
-    icon: TrendingUp,
-    title: "Crescimento",
-    description: "Estratégias que impulsionam resultados e escalam com sua empresa.",
-    stat: "47%",
-    statLabel: "de economia"
-  },
-  {
-    icon: Users,
-    title: "Parceria",
-    description: "Relacionamento próximo e comprometido com o sucesso dos nossos clientes.",
-    stat: "98%",
-    statLabel: "fidelização"
-  }
+const steps = [
+ {title:"Entendemos",description:"Conhecemos sua rotina, suas dificuldades e o que você precisa melhorar."},
+ {title:"Planejamos",description:"Definimos prioridades, escopo e uma solução compatível com seu negócio."},
+ {title:"Implementamos",description:"Desenvolvemos e configuramos as ferramentas de acordo com o combinado."},
+ {title:"Acompanhamos",description:"Orientamos o uso e avaliamos melhorias conforme o serviço contratado."},
 ]
-
 export function Features() {
-  return (
-    <section id="diferenciais" className="py-24 md:py-32 bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 md:px-6">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-sm font-medium mb-4">
-            Diferenciais
-          </span>
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-balance">
-            Por que escolher a TechAdmin?
-          </h2>
-          <p className="text-lg text-primary-foreground/80 leading-relaxed">
-            Nossa abordagem única combina tecnologia de ponta com atendimento 
-            humanizado para entregar resultados excepcionais.
-          </p>
-        </div>
-
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <div 
-              key={feature.title}
-              className="group text-center p-8 rounded-2xl bg-primary-foreground/5 hover:bg-primary-foreground/10 border border-primary-foreground/10 hover:border-primary-foreground/20 transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="w-16 h-16 mx-auto rounded-xl bg-primary-foreground/10 group-hover:bg-primary-foreground/20 flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110">
-                <feature.icon className="w-8 h-8 text-primary-foreground" />
-              </div>
-              
-              <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-3">
-                {feature.title}
-              </h3>
-              
-              <p className="text-primary-foreground/70 mb-6 leading-relaxed">
-                {feature.description}
-              </p>
-              
-              <div className="pt-4 border-t border-primary-foreground/10">
-                <p className="font-[family-name:var(--font-heading)] text-3xl font-bold">
-                  {feature.stat}
-                </p>
-                <p className="text-sm text-primary-foreground/60">
-                  {feature.statLabel}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+ return <section id="como-trabalhamos" aria-labelledby="process-title" className="scroll-mt-24 bg-secondary/40 py-16 md:py-24"><div className="mx-auto max-w-6xl px-5 md:px-8"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Como trabalhamos</p><h2 id="process-title" className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Da necessidade à solução.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Um processo claro, com decisões explicadas e expectativas alinhadas.</p>
+  <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{steps.map((step,index)=><li key={step.title} className="border-t border-primary/35 pt-5"><p className="mb-4 text-2xl font-semibold tabular-nums text-primary">{String(index+1).padStart(2,"0")}</p><h3 className="font-heading text-lg font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p></li>)}</ol></div></section>
 }

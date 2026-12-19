@@ -1,117 +1,20 @@
 "use client"
-
 import { useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
-
+import { BrandLogo } from "./brand-logo"
+const links = [{ label: "Serviços", href: "/#servicos" }, { label: "Projetos", href: "/#projetos" }, { label: "Sobre", href: "/#sobre" }, { label: "Portfólio", href: "/portfolio/" }]
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center transition-transform group-hover:scale-105">
-              <span className="text-primary-foreground font-bold text-lg">TA</span>
-            </div>
-            <span className="font-[family-name:var(--font-heading)] font-bold text-xl text-foreground">
-              TechAdmin
-            </span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            <Link 
-              href="#servicos" 
-              className="text-muted-foreground hover:text-primary transition-colors font-medium"
-            >
-              Serviços
-            </Link>
-            <Link 
-              href="#sobre" 
-              className="text-muted-foreground hover:text-primary transition-colors font-medium"
-            >
-              Sobre Nós
-            </Link>
-            <Link 
-              href="#diferenciais" 
-              className="text-muted-foreground hover:text-primary transition-colors font-medium"
-            >
-              Diferenciais
-            </Link>
-            <Link 
-              href="#contato" 
-              className="text-muted-foreground hover:text-primary transition-colors font-medium"
-            >
-              Contato
-            </Link>
-          </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center gap-4">
-
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              Fale Conosco
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-in slide-in-from-top-2 duration-200">
-            <nav className="flex flex-col gap-4">
-              <Link 
-                href="#servicos" 
-                className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Serviços
-              </Link>
-              <Link 
-                href="#sobre" 
-                className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Sobre Nós
-              </Link>
-              <Link 
-                href="#diferenciais" 
-                className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Diferenciais
-              </Link>
-              <Link 
-                href="#contato" 
-                className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contato
-              </Link>
-              <div className="flex flex-col gap-2 pt-4 border-t border-border">
-                <Button variant="ghost" className="w-full justify-start text-muted-foreground">
-                  Entrar
-                </Button>
-                <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                  Fale Conosco
-                </Button>
-              </div>
-            </nav>
-          </div>
-        )}
-      </div>
-    </header>
-  )
+ const [open,setOpen] = useState(false)
+ return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+  <div className="mx-auto max-w-6xl px-5 md:px-8">
+   <div className="flex h-16 items-center justify-between gap-2 md:h-20">
+    <Link href="/" aria-label="ADMulti — Início" onClick={()=>setOpen(false)}><BrandLogo /></Link>
+    <nav aria-label="Navegação principal" className="hidden items-center gap-8 md:flex">{links.map(link=><a key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-primary">{link.label}</a>)}</nav>
+    <div className="flex items-center gap-1"><a href="/#contato" onClick={()=>setOpen(false)} className="rounded-md bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 sm:text-sm">Vamos conversar</a>
+    <button type="button" aria-label={open?"Fechar menu":"Abrir menu"} aria-expanded={open} aria-controls="menu-mobile" onClick={()=>setOpen(!open)} onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}} className="grid size-10 shrink-0 place-items-center rounded-md md:hidden">{open?<X size={22}/>:<Menu size={22}/>}</button></div>
+   </div>
+   <nav id="menu-mobile" aria-label="Navegação mobile" hidden={!open} className="border-t border-border pb-4 pt-2 md:hidden">{[...links,{label:"Contato",href:"/#contato"}].map(link=><a key={link.href} href={link.href} onClick={()=>setOpen(false)} className="block rounded-md px-2 py-3 text-sm font-medium hover:bg-accent">{link.label}</a>)}</nav>
+  </div>
+ </header>
 }

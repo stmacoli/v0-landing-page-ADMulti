@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { AnalyticsClient } from '@/components/analytics/analytics-client'
+import { analyticsEnabled } from '@/lib/analytics/storage'
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -14,26 +16,10 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'TechAdmin | Administração & Tecnologia',
-  description: 'Soluções em administração e tecnologia da informação para impulsionar seu negócio.',
+  title: 'ADMulti | Software, Sistemas e Automação',
+  description: 'Sites, sistemas, organização digital e automação para pequenas e médias empresas. Clareza, controle e crescimento.',
   generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
 }
 
 export default function RootLayout({
@@ -42,11 +28,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
         {children}
+        <AnalyticsClient enabled={analyticsEnabled()} />
         <Analytics />
       </body>
     </html>
   )
 }
+
