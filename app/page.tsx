@@ -8,7 +8,10 @@ import { Features } from "@/components/landing/features"
 import { About } from "@/components/landing/about"
 import { Contact } from "@/components/landing/contact"
 
-export const metadata = metadataFor("/")
+export const metadata = {
+  ...metadataFor("/"),
+  verification: { google: "oBM5Zo57eKQfkb3lkkmawwvF4FDsCkWEsadoRfFnBy4" },
+}
 
 export default function Home() {
   return <SiteShell><JsonLd data={homeStructuredData} /><Hero /><Services /><Projects /><Features /><About /><Contact /></SiteShell>
