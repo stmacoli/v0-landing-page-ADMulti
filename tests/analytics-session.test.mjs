@@ -29,3 +29,17 @@ test("logout revokes session server-side and clears cookie",async()=>{
   const res=await handleDashboardSession(post({intent:"logout"}),{signIn:async()=>{throw Error("unexpected")},signOut:async token=>{revoked=token===mockToken},token:async()=>mockToken})
   assert.ok(revoked);assert.equal(res.status,303);assert.match(res.headers.get("set-cookie"),/Max-Age=0/)
 })
+
+test("oversized form without a Content-Length is rejected before authentication",async()=>{
+  let called=false
+  const req=post({email:"test@example.com",password:"x".repeat(4096)})
+  assert.equal(req.headers.get("content-length"),null)
+  const res=await handleDashboardSession(req,{signIn:async()=>{called=true;throw Error("unexpected")},signOut:async()=>{},token:async()=>null})
+  assert.equal(res.status,400);assert.equal(called,false)
+  assert.equal(res.headers.has("set-cookie"),false)
+})
+test("unsupported form MIME type is rejected",async()=>{
+  const req=new Request(base+"/admin/analytics/session",{method:"POST",headers:{origin:base,"content-type":"application/x-www-form-urlencoded-invalid"},body:"email=test@example.com&password=test"})
+  const res=await handleDashboardSession(req,{signIn:async()=>{throw Error("unexpected")},signOut:async()=>{},token:async()=>null})
+  assert.equal(res.status,400)
+})

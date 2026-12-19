@@ -14,6 +14,30 @@ function response(location: string, cookie?: string) {
 function sessionCookie(token: string, maxAge: number) {
   return COOKIE + "=" + token + "; Path=/; Max-Age=" + maxAge + "; HttpOnly; Secure; SameSite=Lax"
 }
+// Enforce the actual byte limit even when Content-Length is absent.
+export async function readDashboardForm(request: Request): Promise<URLSearchParams | null> {
+  const limit = 4096
+  const contentType = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase()
+  const declared = request.headers.get("content-length")
+  if (contentType !== "application/x-www-form-urlencoded" || !request.body ||
+      (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > limit))) return null
+  const reader = request.body.getReader()
+  const decoder = new TextDecoder("utf-8", { fatal: true })
+  let size = 0
+  let text = ""
+  try {
+    for (;;) {
+      const {done,value} = await reader.read()
+      if (done) break
+      size += value.byteLength
+      if (size > limit) { await reader.cancel(); return null }
+      text += decoder.decode(value, {stream:true})
+    }
+    text += decoder.decode()
+    return new URLSearchParams(text)
+  } catch { return null }
+  finally { reader.releaseLock() }
+}
 export async function handleDashboardSession(request: Request, deps: Dependencies) {
   // A native browser form POST supplies Origin. Do not allow cross-origin login or logout.
   try {
@@ -23,11 +47,8 @@ export async function handleDashboardSession(request: Request, deps: Dependencie
       return new Response(null,{status:403,headers:{"Cache-Control":"no-store"}})
     }
   } catch { return new Response(null,{status:403,headers:{"Cache-Control":"no-store"}}) }
-  const contentType = request.headers.get("content-type") ?? ""
-  if (!contentType.startsWith("application/x-www-form-urlencoded") || Number(request.headers.get("content-length") ?? 0) > 4096) {
-    return new Response(null,{status:400,headers:{"Cache-Control":"no-store"}})
-  }
-  const form = new URLSearchParams(await request.text())
+  const form = await readDashboardForm(request)
+  if (!form) return new Response(null,{status:400,headers:{"Cache-Control":"no-store"}})
   if (form.get("intent") === "logout") {
     await deps.signOut(await deps.token())
     return response("/admin/analytics",sessionCookie("",0))
