@@ -1,5 +1,8 @@
 // Standard HTTP POST/303 + host-only cookie, independent of React server actions.
 export const COOKIE = "__Host-admulti-dashboard"
+export const CLIENT_COOKIE = "__Host-admulti-client"
+// Fixed server-side areas; form input cannot select a cookie or redirect target.
+const AREAS = { admin: { path: "/admin/analytics", cookie: COOKIE }, client: { path: "/cliente/analytics", cookie: CLIENT_COOKIE } } as const
 export type SignInResult = { ok: true; token: string; maxAge: number } | { ok: false; reason: "credentials" | "permission" | "unavailable" }
 type Dependencies = {
   signIn: (email: string, password: string) => Promise<SignInResult>
@@ -11,8 +14,8 @@ function response(location: string, cookie?: string) {
   if (cookie) headers.set("Set-Cookie", cookie)
   return new Response(null, {status:303,headers})
 }
-function sessionCookie(token: string, maxAge: number) {
-  return COOKIE + "=" + token + "; Path=/; Max-Age=" + maxAge + "; HttpOnly; Secure; SameSite=Lax"
+function sessionCookie(name: string, token: string, maxAge: number) {
+  return name + "=" + token + "; Path=/; Max-Age=" + maxAge + "; HttpOnly; Secure; SameSite=Lax"
 }
 // Enforce the actual byte limit even when Content-Length is absent.
 export async function readDashboardForm(request: Request): Promise<URLSearchParams | null> {
@@ -38,7 +41,8 @@ export async function readDashboardForm(request: Request): Promise<URLSearchPara
   } catch { return null }
   finally { reader.releaseLock() }
 }
-export async function handleDashboardSession(request: Request, deps: Dependencies) {
+export async function handleDashboardSession(request: Request, deps: Dependencies, area: keyof typeof AREAS = "admin") {
+  const {path, cookie} = AREAS[area]
   // A native browser form POST supplies Origin. Do not allow cross-origin login or logout.
   try {
     const origin = new URL(request.headers.get("origin") ?? "")
@@ -51,13 +55,13 @@ export async function handleDashboardSession(request: Request, deps: Dependencie
   if (!form) return new Response(null,{status:400,headers:{"Cache-Control":"no-store"}})
   if (form.get("intent") === "logout") {
     await deps.signOut(await deps.token())
-    return response("/admin/analytics",sessionCookie("",0))
+    return response(path,sessionCookie(cookie,"",0))
   }
   const email = form.get("email")?.trim()
   const password = form.get("password")
-  if (!email || email.length > 254 || !email.includes("@") || !password || password.length > 256) return response("/admin/analytics?error=credentials")
+  if (!email || email.length > 254 || !email.includes("@") || !password || password.length > 256) return response(path+"?error=credentials")
   const session = await deps.signIn(email,password)
-  if (!session.ok) return response("/admin/analytics?error="+session.reason)
-  if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(session.token) || session.token.length > 3500 || !Number.isInteger(session.maxAge) || session.maxAge <= 0 || session.maxAge > 1800) return response("/admin/analytics?error=unavailable")
-  return response("/admin/analytics",sessionCookie(session.token,session.maxAge))
+  if (!session.ok) return response(path+"?error="+session.reason)
+  if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(session.token) || session.token.length > 3500 || !Number.isInteger(session.maxAge) || session.maxAge <= 0 || session.maxAge > 1800) return response(path+"?error=unavailable")
+  return response(path,sessionCookie(cookie,session.token,session.maxAge))
 }
