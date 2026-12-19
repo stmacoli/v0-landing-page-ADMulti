@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { metadataFor, breadcrumb } from "@/lib/site/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Check, MessageCircle, Mail } from "lucide-react"
@@ -11,7 +13,7 @@ export function generateStaticParams() { return solucoes.map(solucao => ({ slug:
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const solucao = buscarSolucao((await params).slug)
   if (!solucao) return {}
-  return { title: solucao.nome + " | ADMulti", description: solucao.resumo }
+  return metadataFor(categoria.href + "/" + solucao.slug)
 }
 
 export default async function SolucaoPage({ params }: Props) {
@@ -21,6 +23,7 @@ export default async function SolucaoPage({ params }: Props) {
   const assunto = encodeURIComponent("ADMulti — " + solucao.nome)
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-16">
+      <JsonLd data={breadcrumb([{ name: "Serviços", path: "/servicos" }, { name: "Presença digital", path: categoria.href }, { name: solucao.nome, path: categoria.href + "/" + solucao.slug }])} />
       <nav aria-label="Caminho de navegação" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <Link href="/servicos" className="hover:text-primary">Serviços</Link><span aria-hidden="true">/</span>
         <Link href={categoria.href} className="hover:text-primary">Presença digital</Link>

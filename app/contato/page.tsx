@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
+import { metadataFor } from "@/lib/site/seo"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteShell } from "@/components/landing/site-shell"
 import { Contact } from "@/components/landing/contact"
 
-export const metadata: Metadata = { title: "Contato | ADMulti", description: "Converse com a ADMulti pelo WhatsApp profissional ou e-mail para avaliar soluções digitais e suporte." }
+export const metadata = metadataFor("/contato")
 
 export default function ContatoPage() {
   return (

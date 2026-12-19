@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
+import { metadataFor } from "@/lib/site/seo"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { categoria, solucoes, type Status } from "@/lib/catalogo/presenca-digital"
 import { SolucaoIcon } from "@/components/catalogo/solucao-icon"
 
-export const metadata: Metadata = { title: "Presença digital | ADMulti", description: categoria.descricao }
+export const metadata = metadataFor("/servicos/presenca-digital")
 
 function Grupo({ status, titulo, descricao }: { status: Status; titulo: string; descricao: string }) {
   return (

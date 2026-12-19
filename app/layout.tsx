@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { siteOrigin } from '@/lib/site/seo'
 import { AnalyticsClient } from '@/components/analytics/analytics-client'
 import { analyticsEnabled } from '@/lib/analytics/storage'
 
@@ -18,7 +19,8 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: 'ADMulti | Software, Sistemas e Automação',
   description: 'Sites, sistemas, organização digital e automação para pequenas e médias empresas. Clareza, controle e crescimento.',
-  generator: 'v0.app',
+  metadataBase: new URL(siteOrigin),
+  applicationName: 'ADMulti',
   icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
 }
 
