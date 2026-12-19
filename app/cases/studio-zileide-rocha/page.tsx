@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { SiteShell } from "@/components/landing/site-shell"
 import { studioCase } from "@/lib/site/cases"
+import { StudioCaseImage } from "@/components/landing/studio-case-image"
 
 export const metadata = metadataFor("/cases/studio-zileide-rocha")
 
@@ -26,7 +27,7 @@ export default function StudioCasePage() {
                 <a href={studioCase.technicalHref} className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-4 py-3 text-sm font-semibold hover:bg-accent">Estudo técnico no portfólio <ArrowUpRight size={18} aria-hidden="true" /></a>
               </div>
             </div>
-            <img src={studioCase.screenshot} alt={studioCase.screenshotAlt} width={1910} height={943} className="h-auto w-full rounded-xl border border-border shadow-sm" />
+            <StudioCaseImage detail className="rounded-xl" />
           </div>
         </div>
       </section>

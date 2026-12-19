@@ -153,17 +153,17 @@ export function AnalyticsClient({ enabled }: { enabled: boolean }) {
 
   if (!enabled) return null
   return (
-    <footer id="preferencias-de-metricas" aria-label="Preferências de métricas da ADMulti" className="scroll-mt-24 border-t border-border bg-background px-5 py-3 text-xs text-muted-foreground">
+    <section id="preferencias-de-metricas" aria-label="Preferências de métricas da ADMulti" className="scroll-mt-24 border-t border-border bg-background px-5 py-3 text-xs text-muted-foreground">
       <details className="mx-auto max-w-3xl">
-        <summary className="cursor-pointer text-center underline underline-offset-2">Privacidade das métricas ADMulti</summary>
+        <summary className="min-h-11 cursor-pointer py-3 text-center underline underline-offset-2">Privacidade das métricas ADMulti</summary>
         <div className="mt-3 space-y-2 leading-relaxed">
           <p>Registramos visualizações, endereços de cartões e botões acessados, além do país e tipo de dispositivo, quando disponíveis. Os eventos individuais são mantidos por até 90 dias. A coleta própria não guarda seu IP, nome, telefone, URL de referência ou texto digitado.</p>
           <p>Você pode autorizar um identificador aleatório temporário nesta aba para analisar a sequência de ações. Ele expira após 30 minutos sem atividade. As métricas básicas funcionam sem esse identificador.</p>
           <p>Esta preferência controla a coleta própria da ADMulti. Serviços externos, incluindo a plataforma de hospedagem e o Google, têm suas próprias políticas.</p>
-          <div className="flex flex-wrap gap-2" aria-label="Escolher coleta de métricas">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Escolher coleta de métricas">
             {([{ value: "aggregate", label: "Somente métricas básicas" }, { value: "journey", label: "Autorizar sequência de ações" }, { value: "off", label: "Desativar métricas ADMulti" }] as const).map(option => (
               <button key={option.value} type="button" aria-pressed={mode === option.value} disabled={browserBlocked}
-                onClick={() => choose(option.value)} className="rounded-md border border-border px-3 py-2 aria-pressed:border-primary aria-pressed:font-semibold disabled:opacity-50">
+                onClick={() => choose(option.value)} className="min-h-11 rounded-md border border-border px-3 py-2 aria-pressed:border-primary aria-pressed:font-semibold disabled:opacity-50">
                 {option.label}
               </button>
             ))}
@@ -171,6 +171,6 @@ export function AnalyticsClient({ enabled }: { enabled: boolean }) {
           {browserBlocked && <p>Seu navegador solicitou que a coleta própria seja desativada.</p>}
         </div>
       </details>
-    </footer>
+    </section>
   )
 }

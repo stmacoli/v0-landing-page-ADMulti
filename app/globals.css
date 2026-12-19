@@ -130,4 +130,5 @@
 
 html { scroll-behavior: smooth; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.focus-on-dark :focus-visible { outline-color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
