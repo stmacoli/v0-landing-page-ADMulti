@@ -16,11 +16,11 @@ const button = "inline-flex items-center justify-center gap-2 rounded-xl bg-prim
 function Brand() {
   return <div className="flex items-center gap-3"><div className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground"><BarChart3 size={23} aria-hidden/></div><div><div className="font-heading text-xl font-bold tracking-tight"><span className="text-brand">ADM</span>ulti <span className="font-normal">Analytics</span></div><p className="text-xs text-muted-foreground">Painel administrativo</p></div></div>
 }
-function SignIn({ error, configured }: { error: boolean; configured: boolean }) {
+function SignIn({ error, configured }: { error: string | undefined; configured: boolean }) {
   return <main className="grid min-h-[85vh] place-items-center bg-muted/50 px-4 py-12"><section className={shell+" w-full max-w-md p-7 sm:p-9"}><Brand/><div className="mb-7 mt-9"><span className="mb-2 inline-flex items-center gap-2 text-xs font-medium text-brand"><LockKeyhole size={14} aria-hidden/> Acesso restrito</span><h1 className="font-heading text-3xl font-bold">Bem-vindo</h1><p className="mt-2 text-sm text-muted-foreground">Entre com sua conta autorizada para consultar as métricas.</p></div>
     {!configured ? <p role="status" className="rounded-xl bg-muted p-4 text-sm">O painel ainda está em configuração.</p> :
     <form action={login} className="space-y-4"><label className="block space-y-2 text-sm font-medium">E-mail<input required type="email" name="email" autoComplete="username" className={field} maxLength={254}/></label><label className="block space-y-2 text-sm font-medium">Senha<input required type="password" name="password" autoComplete="current-password" className={field} maxLength={256}/></label>
-    {error && <p role="alert" className="rounded-xl bg-muted p-3 text-sm text-destructive">Não foi possível entrar. Confira suas credenciais e a autorização da conta.</p>}<button className={button+" w-full"}>Entrar <ArrowUpRight size={16} aria-hidden/></button></form>}
+    {error && <p role="alert" className="rounded-xl bg-muted p-3 text-sm text-destructive">{error==="credentials" || error==="1" ? "E-mail ou senha incorretos. Confira os dados digitados." : error==="permission" ? "A conta está autenticada, mas a autorização de acesso não está ativa." : "Não foi possível conectar ao serviço. Tente novamente em instantes."}</p>}<button className={button+" w-full"}>Entrar <ArrowUpRight size={16} aria-hidden/></button></form>}
     <p className="mt-6 text-xs text-muted-foreground">Os dados são privados, com acesso somente a contas autorizadas.</p></section></main>
 }
 function Metric({ name, value, detail, icon: Icon }: { name: string; value: number; detail: string; icon: typeof Eye }) {
@@ -48,10 +48,10 @@ export default async function AnalyticsDashboard({ searchParams }: { searchParam
   const query = await searchParams
   const cfg = dashboardConfig()
   const token = await dashboardToken()
-  if (!token || !cfg) return <SignIn error={query.error==="1"} configured={!!cfg}/>
+  if (!token || !cfg) return <SignIn error={typeof query.error==="string" ? query.error : undefined} configured={!!cfg}/>
   const filters = filtersFrom(query)
   const response = await getSummary(token,filters)
-  if (response.denied) return <SignIn error configured/>
+  if (response.denied) return <SignIn error="permission" configured/>
   const data = response.data
   return <main className="min-h-screen bg-muted/50"><header className="border-b border-border bg-card"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-8"><Brand/><form action={logout}><button type="submit" className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"><LogOut size={16} aria-hidden/>Sair</button></form></div></header><div className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-8">
     <div className="flex flex-wrap items-end justify-between gap-3"><div><h1 className="font-heading text-3xl font-bold tracking-tight">Visão geral</h1><p className="mt-1 text-sm text-muted-foreground">Desempenho dos links, cartões NFC e plaquinhas.</p></div><div className="rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-brand">Ambiente piloto · dados de teste</div></div>

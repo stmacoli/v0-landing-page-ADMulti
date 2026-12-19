@@ -1,6 +1,6 @@
 import "server-only"
 import { cookies } from "next/headers"
-import { isSummary, type Filters, type DashboardSummary } from "./dashboard-model"
+import { parseDashboardSummary, type Filters, type DashboardSummary } from "./dashboard-model"
 
 export const COOKIE = "__Host-admulti-dashboard"
 export function dashboardConfig() {
@@ -16,37 +16,51 @@ export function dashboardConfig() {
 export async function dashboardToken() {
   return (await cookies()).get(COOKIE)?.value ?? null
 }
-export async function getSummary(token: string, filters: Filters): Promise<{ data: DashboardSummary | null; denied: boolean }> {
+type SummaryResult = { data: DashboardSummary | null; denied: boolean; authorized: boolean }
+export async function getSummary(token: string, filters: Filters): Promise<SummaryResult> {
   const cfg = dashboardConfig()
-  if (!cfg || token.length > 3500 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return { data: null, denied: true }
+  if (!cfg || token.length > 3500 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return { data: null, denied: true, authorized: false }
   try {
     const r = await fetch(cfg.url + "/rest/v1/rpc/admulti_analytics_summary", {
-      method: "POST", cache: "no-store", signal: AbortSignal.timeout(8000),
-      headers: { apikey: cfg.key, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
+      headers: { apikey: cfg.key, Authorization: "Bearer " + token, "Content-Type": "application/json", Accept:"application/json" },
       body: JSON.stringify({ p_days: filters.days, p_piece: filters.piece, p_channel: filters.channel }),
     })
-    if (!r.ok) return { data: null, denied: r.status === 401 || r.status === 403 }
-    const data: unknown = await r.json()
-    return { data: isSummary(data) ? data : null, denied: false }
-  } catch { return { data: null, denied: false } }
+    if (r.status !== 200) {
+      console.warn("[admulti-dashboard] summary HTTP status", r.status)
+      return { data: null, denied: r.status === 401 || r.status === 403, authorized: false }
+    }
+    // The RPC itself checks auth.uid() and the unexpired admin registry.
+    // HTTP 200 from that RPC proves authorization, independently of display parsing.
+    // Never substitute invented data or allow unauthorized results.
+    const payload: unknown = await r.json()
+    const data = parseDashboardSummary(payload)
+    if (!data) console.warn("[admulti-dashboard] summary format unrecognized", Array.isArray(payload) ? "array" : typeof payload)
+    return { data, denied: false, authorized: true }
+  } catch { console.warn("[admulti-dashboard] summary request unavailable"); return { data: null, denied: false, authorized: false } }
 }
 
-export async function signIn(email: string, password: string) {
+type SignInResult = { ok: true; token: string; maxAge: number } | { ok: false; reason: "credentials" | "permission" | "unavailable" }
+export async function signIn(email: string, password: string): Promise<SignInResult> {
   const cfg = dashboardConfig()
-  if (!cfg) return null
+  if (!cfg) return {ok:false, reason:"unavailable"}
   try {
     const r = await fetch(cfg.url + "/auth/v1/token?grant_type=password", {
-      method: "POST", cache: "no-store", signal: AbortSignal.timeout(8000),
-      headers: { apikey: cfg.key, "Content-Type": "application/json" },
+      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
+      headers: { apikey: cfg.key, "Content-Type": "application/json", Accept:"application/json" },
       body: JSON.stringify({ email, password }),
     })
-    if (!r.ok) return null
+    if (!r.ok) {
+      console.warn("[admulti-dashboard] auth HTTP status",r.status)
+      return {ok:false, reason:r.status===400 || r.status===401 ? "credentials" : "unavailable"}
+    }
     const data = await r.json() as { access_token?: string; expires_in?: number }
-    if (!data.access_token || typeof data.expires_in !== "number" || data.expires_in <= 0) return null
+    if (typeof data.access_token !== "string" || typeof data.expires_in !== "number" || data.expires_in <= 0) return {ok:false, reason:"unavailable"}
     const allowed = await getSummary(data.access_token, { days: 7, piece: "all", channel: "all" })
-    if (!allowed.data) return null
-    return { token: data.access_token, maxAge: Math.floor(Math.min(data.expires_in, 1800)) }
-  } catch { return null }
+    if (!allowed.authorized) return {ok:false,reason:allowed.denied ? "permission" : "unavailable"}
+    console.info("[admulti-dashboard] login authorized")
+    return { ok:true,token: data.access_token, maxAge: Math.floor(Math.min(data.expires_in, 1800)) }
+  } catch { console.warn("[admulti-dashboard] auth request unavailable"); return {ok:false,reason:"unavailable"} }
 }
 export async function signOut(token: string | null) {
   const cfg = dashboardConfig()
