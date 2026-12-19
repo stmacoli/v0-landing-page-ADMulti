@@ -30,7 +30,7 @@ export function Footer() {
           <nav aria-label="Portfólio e demonstrações" className="space-y-1 md:space-y-3">
             <h2 className="text-sm font-semibold">Conheça também</h2>
             <a href={portfolioPath} className={linkClass}>Portfólio profissional</a>
-            <Link href="/links" className={linkClass}>ADMulti Links</Link>
+            <Link href="/links" className={linkClass}>Experimentar ADMulti Links</Link>
           </nav>
         </div>
         <p className="mt-8 border-t border-white/15 pt-5 text-xs text-white/65">© {new Date().getFullYear()} ADMulti. Todos os direitos reservados.</p>
