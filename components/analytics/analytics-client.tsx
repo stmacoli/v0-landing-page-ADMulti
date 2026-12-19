@@ -153,7 +153,7 @@ export function AnalyticsClient({ enabled }: { enabled: boolean }) {
 
   if (!enabled) return null
   return (
-    <footer aria-label="Preferências de métricas da ADMulti" className="border-t border-border bg-background px-5 py-3 text-xs text-muted-foreground">
+    <footer id="preferencias-de-metricas" aria-label="Preferências de métricas da ADMulti" className="scroll-mt-24 border-t border-border bg-background px-5 py-3 text-xs text-muted-foreground">
       <details className="mx-auto max-w-3xl">
         <summary className="cursor-pointer text-center underline underline-offset-2">Privacidade das métricas ADMulti</summary>
         <div className="mt-3 space-y-2 leading-relaxed">
