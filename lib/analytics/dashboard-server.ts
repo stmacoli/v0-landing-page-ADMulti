@@ -2,7 +2,8 @@ import "server-only"
 import { cookies } from "next/headers"
 import { parseDashboardSummary, type Filters, type DashboardSummary } from "./dashboard-model"
 
-export const COOKIE = "__Host-admulti-dashboard"
+import { COOKIE, type SignInResult } from "./dashboard-session"
+export { COOKIE }
 export function dashboardConfig() {
   const raw = process.env.ADMULTI_ANALYTICS_SUPABASE_URL
   const key = process.env.ADMULTI_DASHBOARD_PUBLISHABLE_KEY
@@ -40,7 +41,6 @@ export async function getSummary(token: string, filters: Filters): Promise<Summa
   } catch { console.warn("[admulti-dashboard] summary request unavailable"); return { data: null, denied: false, authorized: false } }
 }
 
-type SignInResult = { ok: true; token: string; maxAge: number } | { ok: false; reason: "credentials" | "permission" | "unavailable" }
 export async function signIn(email: string, password: string): Promise<SignInResult> {
   const cfg = dashboardConfig()
   if (!cfg) return {ok:false, reason:"unavailable"}

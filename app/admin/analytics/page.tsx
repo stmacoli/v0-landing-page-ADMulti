@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { ArrowUpRight, BarChart3, Eye, Fingerprint, LockKeyhole, MousePointerClick, Smartphone, Radio, QrCode, LogOut } from "lucide-react"
 import { channels, pieces, periods, filtersFrom, type DashboardSummary, type Filters } from "@/lib/analytics/dashboard-model"
 import { dashboardConfig, dashboardToken, getSummary } from "@/lib/analytics/dashboard-server"
-import { login, logout } from "./actions"
 
 export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "ADMulti Analytics | Painel privado", robots: { index: false, follow: false, noarchive: true } }
@@ -19,7 +18,7 @@ function Brand() {
 function SignIn({ error, configured }: { error: string | undefined; configured: boolean }) {
   return <main className="grid min-h-[85vh] place-items-center bg-muted/50 px-4 py-12"><section className={shell+" w-full max-w-md p-7 sm:p-9"}><Brand/><div className="mb-7 mt-9"><span className="mb-2 inline-flex items-center gap-2 text-xs font-medium text-brand"><LockKeyhole size={14} aria-hidden/> Acesso restrito</span><h1 className="font-heading text-3xl font-bold">Bem-vindo</h1><p className="mt-2 text-sm text-muted-foreground">Entre com sua conta autorizada para consultar as métricas.</p></div>
     {!configured ? <p role="status" className="rounded-xl bg-muted p-4 text-sm">O painel ainda está em configuração.</p> :
-    <form action={login} className="space-y-4"><label className="block space-y-2 text-sm font-medium">E-mail<input required type="email" name="email" autoComplete="username" className={field} maxLength={254}/></label><label className="block space-y-2 text-sm font-medium">Senha<input required type="password" name="password" autoComplete="current-password" className={field} maxLength={256}/></label>
+    <form action="/admin/analytics/session" method="post" className="space-y-4"><label className="block space-y-2 text-sm font-medium">E-mail<input required type="email" name="email" autoComplete="username" className={field} maxLength={254}/></label><label className="block space-y-2 text-sm font-medium">Senha<input required type="password" name="password" autoComplete="current-password" className={field} maxLength={256}/></label>
     {error && <p role="alert" className="rounded-xl bg-muted p-3 text-sm text-destructive">{error==="credentials" || error==="1" ? "E-mail ou senha incorretos. Confira os dados digitados." : error==="permission" ? "A conta está autenticada, mas a autorização de acesso não está ativa." : "Não foi possível conectar ao serviço. Tente novamente em instantes."}</p>}<button className={button+" w-full"}>Entrar <ArrowUpRight size={16} aria-hidden/></button></form>}
     <p className="mt-6 text-xs text-muted-foreground">Os dados são privados, com acesso somente a contas autorizadas.</p></section></main>
 }
@@ -48,12 +47,13 @@ export default async function AnalyticsDashboard({ searchParams }: { searchParam
   const query = await searchParams
   const cfg = dashboardConfig()
   const token = await dashboardToken()
+  console.info("[admulti-dashboard] page session",token?"cookie present":"cookie missing")
   if (!token || !cfg) return <SignIn error={typeof query.error==="string" ? query.error : undefined} configured={!!cfg}/>
   const filters = filtersFrom(query)
   const response = await getSummary(token,filters)
   if (response.denied) return <SignIn error="permission" configured/>
   const data = response.data
-  return <main className="min-h-screen bg-muted/50"><header className="border-b border-border bg-card"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-8"><Brand/><form action={logout}><button type="submit" className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"><LogOut size={16} aria-hidden/>Sair</button></form></div></header><div className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-8">
+  return <main className="min-h-screen bg-muted/50"><header className="border-b border-border bg-card"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-8"><Brand/><form action="/admin/analytics/session" method="post"><input type="hidden" name="intent" value="logout"/><button type="submit" className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"><LogOut size={16} aria-hidden/>Sair</button></form></div></header><div className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-8">
     <div className="flex flex-wrap items-end justify-between gap-3"><div><h1 className="font-heading text-3xl font-bold tracking-tight">Visão geral</h1><p className="mt-1 text-sm text-muted-foreground">Desempenho dos links, cartões NFC e plaquinhas.</p></div><div className="rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-brand">Ambiente piloto · dados de teste</div></div>
     <form className={shell+" grid gap-3 p-4 sm:grid-cols-[1fr_1.5fr_1fr_auto] sm:items-end"} method="get" action="/admin/analytics"><label className="space-y-1.5 text-xs font-medium text-muted-foreground">Período<select className={field} name="days" defaultValue={filters.days}>{periods.map(n=><option key={n} value={n}>Últimos {n} dias</option>)}</select></label><label className="space-y-1.5 text-xs font-medium text-muted-foreground">Peça / cliente<select className={field} name="piece" defaultValue={filters.piece}>{Object.entries(pieces).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><label className="space-y-1.5 text-xs font-medium text-muted-foreground">Origem<select className={field} name="channel" defaultValue={filters.channel}>{Object.entries(channels).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><button type="submit" className={button}>Aplicar filtros</button></form>
     {!data ? <section role="alert" className={shell+" p-6"}><h2 className="font-heading text-lg font-semibold">Não foi possível consultar os dados</h2><p className="mt-2 text-sm text-muted-foreground">Tente novamente em instantes. Nenhum total estimado foi exibido.</p></section> : <>

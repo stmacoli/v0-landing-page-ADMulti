@@ -1,0 +1,42 @@
+// Standard HTTP POST/303 + host-only cookie, independent of React server actions.
+export const COOKIE = "__Host-admulti-dashboard"
+export type SignInResult = { ok: true; token: string; maxAge: number } | { ok: false; reason: "credentials" | "permission" | "unavailable" }
+type Dependencies = {
+  signIn: (email: string, password: string) => Promise<SignInResult>
+  signOut: (token: string | null) => Promise<void>
+  token: () => Promise<string | null>
+}
+function response(location: string, cookie?: string) {
+  const headers = new Headers({"Location": location, "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex"})
+  if (cookie) headers.set("Set-Cookie", cookie)
+  return new Response(null, {status:303,headers})
+}
+function sessionCookie(token: string, maxAge: number) {
+  return COOKIE + "=" + token + "; Path=/; Max-Age=" + maxAge + "; HttpOnly; Secure; SameSite=Lax"
+}
+export async function handleDashboardSession(request: Request, deps: Dependencies) {
+  // A native browser form POST supplies Origin. Do not allow cross-origin login or logout.
+  try {
+    const origin = new URL(request.headers.get("origin") ?? "")
+    const host = request.headers.get("host") ?? new URL(request.url).host
+    if (origin.protocol !== "https:" || origin.host !== host || origin.origin !== request.headers.get("origin")) {
+      return new Response(null,{status:403,headers:{"Cache-Control":"no-store"}})
+    }
+  } catch { return new Response(null,{status:403,headers:{"Cache-Control":"no-store"}}) }
+  const contentType = request.headers.get("content-type") ?? ""
+  if (!contentType.startsWith("application/x-www-form-urlencoded") || Number(request.headers.get("content-length") ?? 0) > 4096) {
+    return new Response(null,{status:400,headers:{"Cache-Control":"no-store"}})
+  }
+  const form = new URLSearchParams(await request.text())
+  if (form.get("intent") === "logout") {
+    await deps.signOut(await deps.token())
+    return response("/admin/analytics",sessionCookie("",0))
+  }
+  const email = form.get("email")?.trim()
+  const password = form.get("password")
+  if (!email || email.length > 254 || !email.includes("@") || !password || password.length > 256) return response("/admin/analytics?error=credentials")
+  const session = await deps.signIn(email,password)
+  if (!session.ok) return response("/admin/analytics?error="+session.reason)
+  if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(session.token) || session.token.length > 3500 || !Number.isInteger(session.maxAge) || session.maxAge <= 0 || session.maxAge > 1800) return response("/admin/analytics?error=unavailable")
+  return response("/admin/analytics",sessionCookie(session.token,session.maxAge))
+}
