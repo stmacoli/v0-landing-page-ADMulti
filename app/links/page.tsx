@@ -24,7 +24,7 @@ export default function LinksPage() {
       <div className="w-full max-w-md rounded-2xl border border-border bg-background px-5 py-8 shadow-sm sm:p-9">
         <header className="mb-7 text-center">
           <h1>
-            <Link href="/" aria-label="ADMulti — página inicial" className="inline-block rounded-sm">
+            <Link href="/" data-am-action="home" aria-label="ADMulti — página inicial" className="inline-block rounded-sm">
               <BrandLogo className="text-[2.5rem]" />
             </Link>
           </h1>
@@ -35,7 +35,7 @@ export default function LinksPage() {
         <nav aria-label="Links da ADMulti">
           <ul className="grid gap-3">
             <li>
-              <a href={whatsapp} className={`${actionClass} bg-primary text-primary-foreground hover:bg-primary/90`}>
+              <a href={whatsapp} data-am-action="whatsapp" className={`${actionClass} bg-primary text-primary-foreground hover:bg-primary/90`}>
                 <MessageCircle size={21} className="shrink-0" aria-hidden="true" />
                 <span className="flex-1">Falar no WhatsApp</span>
                 <ArrowUpRight size={19} className="shrink-0" aria-hidden="true" />
@@ -43,7 +43,7 @@ export default function LinksPage() {
             </li>
             {links.map(({ label, href, icon: Icon }) => (
               <li key={href}>
-                <Link href={href} className={`${actionClass} ${secondaryClass}`}>
+                <Link href={href} data-am-action={href === "/#servicos" ? "services" : "portfolio"} className={`${actionClass} ${secondaryClass}`}>
                   <Icon size={21} className="shrink-0 text-primary" aria-hidden="true" />
                   <span className="flex-1">{label}</span>
                   <ArrowRight size={19} className="shrink-0 text-primary" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function LinksPage() {
               </li>
             ))}
             <li>
-              <a href="/admulti.vcf" download className={`${actionClass} ${secondaryClass}`}>
+              <a href="/admulti.vcf" data-am-action="save_contact" download className={`${actionClass} ${secondaryClass}`}>
                 <ContactRound size={21} className="shrink-0 text-primary" aria-hidden="true" />
                 <span className="flex-1">Salvar contato</span>
                 <ArrowRight size={19} className="shrink-0 text-primary" aria-hidden="true" />
@@ -63,3 +63,4 @@ export default function LinksPage() {
     </main>
   )
 }
+
