@@ -1,6 +1,7 @@
 // Deploy with a SHA-256 digest of the dedicated ingestion secret substituted.
 // Never embed the secret itself. This function authenticates its own callers.
 const EXPECTED_HASH = "__INGEST_TOKEN_SHA256__"
+const ENVIRONMENT: string = "__INGEST_ENVIRONMENT__"
 const MAX_BYTES = 2048
 const reply = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } })
 const validUuid = (v: unknown) => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v)
@@ -42,6 +43,7 @@ function validate(v: unknown): Record<string, unknown> | null {
 }
 
 Deno.serve(async (request: Request) => {
+  if (ENVIRONMENT !== "preview" && ENVIRONMENT !== "production") return reply(503)
   if (request.method !== "POST") return reply(405)
   if (!(await authorized(request))) return reply(401)
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return reply(415)
@@ -75,7 +77,7 @@ Deno.serve(async (request: Request) => {
         ...(key.startsWith("eyJ") ? { Authorization: "Bearer " + key } : {}),
         Prefer: "resolution=ignore-duplicates,return=minimal",
       },
-      body: JSON.stringify(row),
+      body: JSON.stringify({ ...row, environment: ENVIRONMENT }),
       signal: AbortSignal.timeout(2000),
     })
     if (!result.ok) { console.error("analytics write failed", result.status); return reply(503) }

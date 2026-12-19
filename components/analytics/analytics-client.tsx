@@ -157,7 +157,7 @@ export function AnalyticsClient({ enabled }: { enabled: boolean }) {
       <details className="mx-auto max-w-3xl">
         <summary className="cursor-pointer text-center underline underline-offset-2">Privacidade das métricas ADMulti</summary>
         <div className="mt-3 space-y-2 leading-relaxed">
-          <p>Registramos visualizações, endereços de cartões e botões acessados, além do país e tipo de dispositivo, quando disponíveis. A coleta própria não guarda seu IP, nome, telefone, URL de referência ou texto digitado.</p>
+          <p>Registramos visualizações, endereços de cartões e botões acessados, além do país e tipo de dispositivo, quando disponíveis. Os eventos individuais são mantidos por até 90 dias. A coleta própria não guarda seu IP, nome, telefone, URL de referência ou texto digitado.</p>
           <p>Você pode autorizar um identificador aleatório temporário nesta aba para analisar a sequência de ações. Ele expira após 30 minutos sem atividade. As métricas básicas funcionam sem esse identificador.</p>
           <p>Esta preferência controla a coleta própria da ADMulti. Serviços externos, incluindo a plataforma de hospedagem e o Google, têm suas próprias políticas.</p>
           <div className="flex flex-wrap gap-2" aria-label="Escolher coleta de métricas">

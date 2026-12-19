@@ -47,7 +47,7 @@ export async function persistEvent(event: AnalyticsEvent, headers: Headers): Pro
     country: country(headers),
   }
   try {
-    const response = await fetch(config.url + "/functions/v1/admulti-ingest", {
+    const response = await fetch(config.url + "/functions/v1/" + (process.env.ADMULTI_ANALYTICS_ENVIRONMENT === "production" ? "admulti-ingest-production" : "admulti-ingest"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

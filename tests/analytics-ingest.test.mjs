@@ -7,7 +7,7 @@ import { stripTypeScriptTypes } from "node:module"
 test("Edge gateway authenticates and forwards only allowed events", async () => {
   const token = "a".repeat(64)
   const hash = createHash("sha256").update(token).digest("hex")
-  const code = (await readFile(new URL("../supabase/functions/admulti-ingest/index.ts", import.meta.url), "utf8")).replace("__INGEST_TOKEN_SHA256__", hash)
+  const code = (await readFile(new URL("../supabase/functions/admulti-ingest/index.ts", import.meta.url), "utf8")).replace("__INGEST_TOKEN_SHA256__", hash).replace("__INGEST_ENVIRONMENT__", "production")
   let handler
   const originalFetch = globalThis.fetch
   const originalDeno = globalThis.Deno
@@ -26,7 +26,7 @@ test("Edge gateway authenticates and forwards only allowed events", async () => 
     assert.equal((await handler(request(valid))).status, 204)
     assert.equal(writes.length, 1)
     assert.equal(writes[0].url, "https://test.supabase.co/rest/v1/admulti_analytics_events?on_conflict=id")
-    assert.deepEqual(JSON.parse(writes[0].body), valid)
+    assert.deepEqual(JSON.parse(writes[0].body), {...valid,environment:"production"})
     assert.equal(writes[0].headers["x-admulti-ingest-token"], undefined)
   } finally { globalThis.fetch = originalFetch; globalThis.Deno = originalDeno }
 })
