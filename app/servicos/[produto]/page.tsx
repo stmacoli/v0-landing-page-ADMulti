@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { metadataFor, breadcrumb, organizationId, absoluteUrl } from "@/lib/site/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Mail, MessageCircle } from "lucide-react"
@@ -11,7 +13,7 @@ export const dynamicParams = false
 export function generateStaticParams() { return products.map(product => ({ produto: product.slug })) }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = findProduct((await params).produto)
-  return product ? { title: `ADMulti ${product.name} | ADMulti`, description: product.summary } : {}
+  return product ? metadataFor(productPath(product.slug)) : {}
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -21,6 +23,8 @@ export default async function ProductPage({ params }: Props) {
   const subject = encodeURIComponent(`ADMulti — ${product.name}`)
   return (
     <>
+      <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "Produtos", path: "/servicos" }, { name: product.name, path: productPath(product.slug) }])} />
+      {(["webs", "links", "support"] as string[]).includes(product.slug) && <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: "ADMulti " + product.name, description: product.description, url: absoluteUrl(productPath(product.slug)), provider: { "@id": organizationId } }} />}
       <section aria-labelledby="product-title" className="border-b border-border bg-gradient-to-br from-background to-accent/35">
         <div className="mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-12">
           <nav aria-label="Caminho de navegação" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Link href="/" className="hover:text-primary hover:underline">Início</Link><span aria-hidden="true">/</span><Link href="/servicos" className="hover:text-primary hover:underline">Produtos</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>

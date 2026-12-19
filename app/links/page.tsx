@@ -1,12 +1,9 @@
-import type { Metadata } from "next"
+import { metadataFor } from "@/lib/site/seo"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ContactRound, Globe, MessageCircle } from "lucide-react"
 import { BrandLogo } from "@/components/landing/brand-logo"
 
-export const metadata: Metadata = {
-  title: "ADMulti Links",
-  description: "Fale com a ADMulti, conheça os serviços e acesse o portfólio.",
-}
+export const metadata = metadataFor("/links")
 
 const whatsapp = "https://wa.me/5511994474997?text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20os%20servi%C3%A7os%20da%20ADMulti."
 

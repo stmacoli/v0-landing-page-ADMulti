@@ -1,14 +1,16 @@
-import type { Metadata } from "next"
+import { JsonLd } from "@/components/seo/json-ld"
+import { metadataFor, breadcrumb } from "@/lib/site/seo"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { SiteShell } from "@/components/landing/site-shell"
 import { studioCase } from "@/lib/site/cases"
 
-export const metadata: Metadata = { title: "Studio Zileide Rocha — Case | ADMulti", description: studioCase.summary }
+export const metadata = metadataFor("/cases/studio-zileide-rocha")
 
 export default function StudioCasePage() {
   return (
     <SiteShell>
+      <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "Cases", path: "/cases" }, { name: studioCase.name, path: studioCase.href }])} />
       <section className="border-b border-border bg-gradient-to-br from-background to-accent/40">
         <div className="mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-12">
           <nav aria-label="Caminho de navegação" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">

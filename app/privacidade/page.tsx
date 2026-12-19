@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
+import { metadataFor } from "@/lib/site/seo"
 import Link from "next/link"
 import { SiteShell } from "@/components/landing/site-shell"
 import { analyticsEnabled } from "@/lib/analytics/storage"
 
-export const metadata: Metadata = { title: "Privacidade e métricas | ADMulti", description: "Entenda quais métricas a ADMulti registra, como a coleta própria funciona e como ajustar suas preferências." }
+export const metadata = metadataFor("/privacidade")
 
 export default function PrivacidadePage() {
   return (
