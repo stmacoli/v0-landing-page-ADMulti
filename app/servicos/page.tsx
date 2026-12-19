@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { Services } from "@/components/landing/services"
 import { Contact } from "@/components/landing/contact"
-export const metadata: Metadata = { title: "Serviços | ADMulti", description: "Conheça as áreas de atuação da ADMulti e encontre soluções digitais para sua empresa." }
+
+export const metadata: Metadata = { title: "Produtos e serviços | ADMulti", description: "Conheça ADMulti Webs, Links, NFC, Analytics e Support, além de soluções em automação, dados e sistemas sob demanda." }
+
 export default function ServicesPage() {
-  return <><Services /><Contact /></>
+  return <><Services asPage /><Contact /></>
 }
