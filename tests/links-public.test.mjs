@@ -1,0 +1,5 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {parsePublishedPage,renderPublishedPage,safeHref,destinationHref} from "../lib/links-public/render.mjs";
+const page={id:"550e8400-e29b-41d4-a716-446655440000",slug:"teste",format:"page",theme:"lavender",title:"<script>alert(1)</script>",description:"A & B",links:[{id:"550e8400-e29b-41d4-a716-446655440001",label:'<button>"',href:"https://example.com/?a=1&b=2",tracked:true}],sections:[]};
+test("render escapes user content and constructs only registered routes",()=>{assert.ok(parsePublishedPage(page,"teste"));const html=renderPublishedPage(page);assert.ok(!html.includes("<script>"));assert.ok(html.includes("&lt;script&gt;"));assert.ok(html.includes("A &amp; B"));assert.equal(destinationHref(page,page.links[0]),"/l/teste/go/"+page.links[0].id);assert.equal(parsePublishedPage({...page,links:[{...page.links[0],href:"javascript:alert(1)"}]},"teste"),null);assert.equal(safeHref("https://user:password@example.com"),null);assert.equal(parsePublishedPage(page,"other"),null)});
