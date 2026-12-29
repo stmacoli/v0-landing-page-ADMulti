@@ -14,3 +14,14 @@ test("custom appearance uses validated colors and avoids external or SVG images"
  assert.equal(parsePublishedPage({...styled,appearance:{...appearance,background:"red;display:none"}},"teste"),null);
  assert.equal(parsePublishedPage({...styled,appearance:{...appearance,logo:"data:image/svg+xml;base64,PHN2Zz4="}},"teste"),null);
 });
+
+test("structured menu, video and map coexist with legacy text without unsafe HTML",()=>{
+ const sections=[
+  {id:"550e8400-e29b-41d4-a716-446655440002",title:"Menu",text:"",kind:"menu",data:{items:[{group:"Bebidas",name:"<script>",detail:"Suco",price:"R$ 10"}]}},
+  {id:"550e8400-e29b-41d4-a716-446655440003",title:"Vídeo",text:"",kind:"video",data:{url:"https://youtu.be/abcdefghijk"}},
+  {id:"550e8400-e29b-41d4-a716-446655440004",title:"Localização",text:"",kind:"map",data:{address:"São Paulo",url:""}},
+  {id:"550e8400-e29b-41d4-a716-446655440005",title:"Aviso",text:"Texto livre"}
+ ];
+ const parsed=parsePublishedPage({...page,sections},"teste");assert.ok(parsed);const html=renderPublishedPage(parsed);assert.ok(html.includes("R$ 10"));assert.ok(html.includes("&lt;script&gt;"));assert.ok(!html.includes("<script>"));assert.ok(html.includes("youtube-nocookie.com/embed/abcdefghijk"));assert.ok(html.includes("google.com/maps/search/"));assert.ok(html.includes("Texto livre"));
+ assert.equal(parsePublishedPage({...page,sections:[{...sections[1],data:{url:"https://evil.example/watch?v=abcdefghijk"}}]},"teste"),null);
+});
